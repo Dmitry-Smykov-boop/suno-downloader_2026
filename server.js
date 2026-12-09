@@ -156,6 +156,55 @@ app.get("/api/audio-file", async (req, res) => {
   }
 });
 
+// Прокси: медиа (обложки, видео) по подписанному token из /api/resolve
+app.get("/api/media", async (req, res) => {
+  try {
+    const response = await axios.get(`${API_ORIGIN}${req.originalUrl}`, {
+      responseType: "stream",
+      timeout: 120000,
+      maxContentLength: 500 * 1024 * 1024,
+      maxBodyLength: 500 * 1024 * 1024,
+      validateStatus: () => true,
+      headers: {
+        Accept: req.headers.accept || "*/*",
+        "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+        ...(req.headers.range ? { Range: req.headers.range } : {}),
+      },
+    });
+
+    res.status(response.status);
+    for (const header of [
+      "content-type",
+      "content-length",
+      "cache-control",
+      "content-range",
+      "accept-ranges",
+      "etag",
+      "last-modified",
+    ]) {
+      const value = response.headers[header];
+      if (value) res.set(header, value);
+    }
+    res.set("Access-Control-Allow-Origin", "*");
+
+    response.data.on("error", (err) => {
+      console.error("media stream error:", err.message);
+      res.destroy(err);
+    });
+    response.data.pipe(res);
+  } catch (err) {
+    console.error("media error:", err.message);
+    if (!res.headersSent) {
+      res.status(err.response ? err.response.status : 502).json({
+        error: err.response?.data?.error || err.message || "Media request failed",
+      });
+    } else {
+      res.destroy();
+    }
+  }
+});
+
 // Прокси: prepared-audio (оригинал)
 app.get("/api/prepared-audio", async (req, res) => {
   try {

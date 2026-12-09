@@ -285,11 +285,43 @@ function guessExtension(blob) {
   return "bin";
 }
 
+// --- PCM 16-bit для MP3-энкодера ---
+function pcm16(channel) {
+  const out = new Int16Array(channel.length);
+  for (let i = 0; i < channel.length; i++) {
+    const sample = Math.max(-1, Math.min(1, channel[i]));
+    out[i] = sample < 0 ? sample * 0x8000 : sample * 0x7fff;
+  }
+  return out;
+}
+
+// --- MP3-энкодинг в браузере через lamejs ---
+async function encodeMp3(audioBuffer) {
+  const lamejs = window.lamejs;
+  if (!lamejs) throw new Error("MP3-энкодер не загрузился.");
+  const channels = Math.min(audioBuffer.numberOfChannels, 2);
+  if (!channels || !audioBuffer.length) throw new Error("Пустой аудиобуфер.");
+  const encoder = new lamejs.Mp3Encoder(channels, audioBuffer.sampleRate, 192);
+  const left = pcm16(audioBuffer.getChannelData(0));
+  const right = channels === 2 ? pcm16(audioBuffer.getChannelData(1)) : null;
+  const chunks = [];
+  for (let offset = 0; offset < left.length; offset += 1152) {
+    const end = Math.min(offset + 1152, left.length);
+    const encoded =
+      channels === 2 && right
+        ? encoder.encodeBuffer(left.subarray(offset, end), right.subarray(offset, end))
+        : encoder.encodeBuffer(left.subarray(offset, end));
+    if (encoded.length) chunks.push(new Uint8Array(encoded));
+  }
+  const tail = encoder.flush();
+  if (tail.length) chunks.push(new Uint8Array(tail));
+  return new Blob(chunks, { type: "audio/mpeg" });
+}
+
 // --- Конвертация в MP3/WAV ---
-// WAV делаем в браузере через Web Audio API (быстро). Настоящий MP3 браузер
-// закодировать не умеет, поэтому для MP3 используем серверную конвертацию.
-// Если браузер не может декодировать контейнер (например, WebM/Opus в Safari),
-// пробуем сервер, а в крайнем случае отдаём исходный файл без конвертации.
+// WAV и MP3 делаем в браузере (быстро). Если браузер не может декодировать
+// контейнер (например, MP4/Opus в Safari) или lamejs не загрузился,
+// используем серверную конвертацию. В крайнем случае отдаём оригинал.
 async function convertAudio(blob, targetFormat, sourceExt, { contentId, serverAudio } = {}) {
   const srcExt = sourceExt || guessExtension(blob);
   if (targetFormat === "original") return { blob, ext: srcExt };
@@ -314,28 +346,35 @@ async function convertAudio(blob, targetFormat, sourceExt, { contentId, serverAu
     }
   };
 
-  // MP3 с сервера — настоящий MP3, а не WAV-заглушка
-  if (targetFormat === "mp3") {
-    const mp3Blob = await fetchServerConverted("mp3");
-    if (mp3Blob) return { blob: mp3Blob, ext: "mp3", server: true };
-  }
-
   const arrayBuffer = await blob.arrayBuffer();
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
   const ctx = new AudioCtx();
+  let audioBuffer = null;
   try {
-    const audioBuffer = await ctx.decodeAudioData(arrayBuffer);
-    return { blob: encodeWav(audioBuffer), ext: "wav" };
+    audioBuffer = await ctx.decodeAudioData(arrayBuffer);
   } catch (err) {
     console.warn("convertAudio: не удалось декодировать аудио в браузере:", srcExt, err);
-    const serverBlob = await fetchServerConverted(targetFormat === "mp3" ? "mp3" : "wav");
-    if (serverBlob) {
-      return { blob: serverBlob, ext: targetFormat, server: true };
-    }
-    return { blob, ext: srcExt, fallback: true };
   } finally {
-    await ctx.close();
+    await ctx.close().catch(() => {});
   }
+
+  if (audioBuffer) {
+    if (targetFormat === "wav") {
+      return { blob: encodeWav(audioBuffer), ext: "wav" };
+    }
+    try {
+      return { blob: await encodeMp3(audioBuffer), ext: "mp3" };
+    } catch (err) {
+      console.warn("convertAudio: MP3 в браузере недоступен:", err);
+    }
+  }
+
+  const serverBlob = await fetchServerConverted(targetFormat === "mp3" ? "mp3" : "wav");
+  if (serverBlob) {
+    return { blob: serverBlob, ext: targetFormat, server: true };
+  }
+
+  return { blob, ext: srcExt, fallback: true };
 }
 
 function encodeWav(audioBuffer) {
@@ -410,6 +449,140 @@ const singleStatus = document.getElementById("singleStatus");
 const singleResult = document.getElementById("singleResult");
 const singleForm = document.getElementById("singleForm");
 const singleSubmitBtn = document.getElementById("singleSubmitBtn");
+const songImage = document.getElementById("songImage");
+
+// --- Обложка / текст / видео ---
+const assetsStatus = document.getElementById("assetsStatus");
+const downloadCoverBtn = document.getElementById("downloadCoverBtn");
+const downloadLyricsBtn = document.getElementById("downloadLyricsBtn");
+const downloadVideoBtn = document.getElementById("downloadVideoBtn");
+const coverFormat = document.getElementById("coverFormat");
+const lyricsFormat = document.getElementById("lyricsFormat");
+const videoFormat = document.getElementById("videoFormat");
+const lyricsPreview = document.getElementById("lyricsPreview");
+const lyricsText = document.getElementById("lyricsText");
+
+songImage.addEventListener("error", () => {
+  songImage.style.visibility = "hidden";
+});
+songImage.addEventListener("load", () => {
+  songImage.style.visibility = "visible";
+});
+
+// Ссылки /api/media возвращаем на свой origin, чтобы работал атрибут download
+function sameOriginMedia(url) {
+  try {
+    const parsed = new URL(url, window.location.origin);
+    return parsed.pathname === "/api/media" ? parsed.pathname + parsed.search : url;
+  } catch {
+    return url;
+  }
+}
+
+function parseExtras(data) {
+  const assets = Array.isArray(data.assets) ? data.assets : [];
+  return {
+    lyrics: typeof data.lyrics === "string" ? data.lyrics : "",
+    image: assets.find((asset) => asset && asset.type === "image" && asset.downloadUrl) || null,
+    video: assets.find((asset) => asset && asset.type === "video" && asset.downloadUrl) || null,
+  };
+}
+
+function resetExtrasUI() {
+  assetsStatus.textContent = "Загружаем дополнительные файлы…";
+  downloadCoverBtn.disabled = true;
+  downloadLyricsBtn.disabled = true;
+  downloadVideoBtn.disabled = true;
+  coverFormat.textContent = "JPG";
+  lyricsFormat.textContent = "TXT";
+  videoFormat.textContent = "MP4";
+  lyricsPreview.classList.add("hidden");
+  lyricsPreview.open = false;
+  lyricsText.textContent = "";
+  songImage.style.visibility = "visible";
+}
+
+function renderExtras(song) {
+  const extras = song.extras;
+  if (!extras) return;
+  const available = [];
+
+  downloadCoverBtn.disabled = !extras.image;
+  if (extras.image) {
+    available.push("обложка");
+    coverFormat.textContent = String(extras.image.extension || "jpg").toUpperCase();
+    if (extras.image.previewUrl) {
+      songImage.src = sameOriginMedia(extras.image.previewUrl);
+      songImage.style.display = "block";
+    }
+  }
+
+  const lyrics = (extras.lyrics || "").trim();
+  downloadLyricsBtn.disabled = !lyrics;
+  if (lyrics) {
+    available.push("текст");
+    lyricsText.textContent = lyrics;
+    lyricsPreview.classList.remove("hidden");
+  } else {
+    lyricsPreview.classList.add("hidden");
+  }
+
+  downloadVideoBtn.disabled = !extras.video;
+  if (extras.video) {
+    available.push("видео");
+    videoFormat.textContent = String(extras.video.extension || "mp4").toUpperCase();
+  }
+
+  assetsStatus.textContent = available.length
+    ? `Доступно: ${available.join(", ")}`
+    : "Дополнительные файлы недоступны";
+}
+
+async function loadSingleExtras(song) {
+  try {
+    const data = await apiFetch("/api/resolve?url=" + encodeURIComponent(song.sourceUrl));
+    if (currentSingleResult !== song) return;
+    song.extras = parseExtras(data);
+    renderExtras(song);
+  } catch (err) {
+    if (currentSingleResult !== song) return;
+    assetsStatus.textContent = "Обложка, текст и видео недоступны";
+    console.warn("extras error:", err);
+  }
+}
+
+function downloadExtra(kind) {
+  const song = currentSingleResult;
+  if (!song || !song.extras) return;
+
+  if (kind === "lyrics") {
+    const lyrics = (song.extras.lyrics || "").trim();
+    if (!lyrics) return;
+    downloadBlob(
+      new Blob([lyrics], { type: "text/plain;charset=utf-8" }),
+      `[downloadsuno]${safeFilename(song.title)} - lyrics.txt`
+    );
+    return;
+  }
+
+  const asset = song.extras[kind];
+  if (!asset || !asset.downloadUrl) return;
+  const rawExt = String(asset.extension || (kind === "image" ? "jpg" : "mp4"));
+  const ext = rawExt.replace(/[^a-z0-9]/gi, "").slice(0, 12) || "bin";
+  const label = kind === "image" ? "cover" : "video";
+
+  const link = document.createElement("a");
+  link.href = sameOriginMedia(asset.downloadUrl);
+  link.download = `[downloadsuno]${safeFilename(song.title)} - ${label}.${ext}`;
+  link.rel = "noopener";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
+
+downloadCoverBtn.addEventListener("click", () => downloadExtra("image"));
+downloadLyricsBtn.addEventListener("click", () => downloadExtra("lyrics"));
+downloadVideoBtn.addEventListener("click", () => downloadExtra("video"));
 
 singleForm.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -424,6 +597,8 @@ singleForm.addEventListener("submit", async (e) => {
   singleStatus.className = "status-msg";
   singleStatus.textContent = "Загрузка и расшифровка аудио…";
   singleResult.classList.add("hidden");
+  currentSingleResult = null;
+  resetExtrasUI();
 
   try {
     const song = await loadSong(url, (loaded, total) => {
@@ -434,13 +609,14 @@ singleForm.addEventListener("submit", async (e) => {
     document.getElementById("songTitle").textContent = song.title || "Без названия";
     document.getElementById("songArtist").textContent = song.artist || song.sharerDisplayName || "Неизвестный автор";
     document.getElementById("songDuration").textContent = "Длительность: " + formatDuration(song.duration);
-    document.getElementById("songImage").src = song.image || "";
-    document.getElementById("songImage").style.display = song.image ? "block" : "none";
+    songImage.src = song.image || "";
+    songImage.style.display = song.image ? "block" : "none";
     document.getElementById("sunoSourceLink").href = song.sourceUrl;
 
     singleStatus.className = "status-msg success";
-    singleStatus.textContent = "Песня загружена. Нажмите «Скачать файл».";
+    singleStatus.textContent = "Песня загружена. Скачайте аудио или дополнительные файлы.";
     singleResult.classList.remove("hidden");
+    void loadSingleExtras(song);
   } catch (err) {
     singleStatus.className = "status-msg error";
     singleStatus.textContent = "Ошибка: " + err.message;
@@ -455,10 +631,7 @@ document.getElementById("downloadSingleBtn").addEventListener("click", async () 
   btn.disabled = true;
   const format = document.getElementById("singleFormat").value;
   singleStatus.className = "status-msg";
-  singleStatus.textContent =
-    format === "mp3" && currentSingleResult.serverAudio
-      ? "Готовим MP3 на сервере (первый раз может занять до минуты)…"
-      : "Подготовка файла…";
+  singleStatus.textContent = "Подготовка файла…";
   try {
     const asset = currentSingleResult.assets[0];
     const rawBlob = asset.blob || await (await fetch(asset.downloadUrl)).blob();

@@ -3,77 +3,151 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Suno Downloader 2026 – Скачать музыку Suno по ссылке</title>
+  <meta name="theme-color" content="#0a0b14">
+  <meta name="description" content="Скачивайте музыку Suno по ссылке: MP3, WAV, оригинальное аудио, обложку, текст песни и видео.">
+  <title>Suno Downloader 2026 – MP3, обложка, текст и видео</title>
   <link rel="stylesheet" href="style.css">
-  <!-- Подключаем JSZip для создания архивов в браузере при пакетной загрузке -->
+  <!-- JSZip — ZIP-архивы при пакетной загрузке -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <!-- lamejs — кодирование MP3 прямо в браузере -->
+  <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
 </head>
 <body>
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
   <div class="app-container">
     <header class="header">
       <div class="logo">
         <span class="logo-badge">S</span>
         <h1>Suno Downloader <span>2026</span></h1>
       </div>
-      <p class="subtitle">Скачивайте MP3, WAV или исходное аудио из Suno AI по ссылке</p>
-      
-      <!-- Переключатель режима: Прямой / Через сервер -->
-      <div class="mode-toggle">
-        <label>
-          <input type="checkbox" id="backendModeCheckbox" checked>
-          <span>Использовать бэкенд (обход CORS)</span>
-        </label>
+      <p class="subtitle">Музыка, обложка, текст и видео из Suno AI — по одной ссылке</p>
+
+      <div class="chips" aria-hidden="true">
+        <span class="chip">MP3</span>
+        <span class="chip">WAV</span>
+        <span class="chip">Обложка</span>
+        <span class="chip">Текст</span>
+        <span class="chip">Видео</span>
       </div>
+
+      <!-- Переключатель режима: напрямую / через бэкенд -->
+      <label class="mode-toggle">
+        <input type="checkbox" id="backendModeCheckbox" checked>
+        <span class="switch-track"><span class="switch-thumb"></span></span>
+        <span class="switch-text">Через бэкенд (обход CORS)</span>
+      </label>
     </header>
 
     <main class="main-content">
       <!-- Вкладки -->
-      <div class="tabs">
-        <button class="tab-button active" data-tab="single">Одиночная загрузка</button>
-        <button class="tab-button" data-tab="bulk">Пакетная загрузка (до 20)</button>
+      <div class="tabs" role="tablist" aria-label="Режим загрузки">
+        <button class="tab-button active" data-tab="single" role="tab" aria-selected="true">Одна песня</button>
+        <button class="tab-button" data-tab="bulk" role="tab" aria-selected="false">Пакетно · до 20</button>
       </div>
 
       <!-- Вкладка: Одиночная загрузка -->
       <section id="singleTab" class="tab-panel active">
         <form id="singleForm" class="form">
           <div class="input-group">
-            <textarea 
-              id="singleUrl" 
-              placeholder="Вставьте ссылку на песню Suno (https://suno.com/song/... или https://suno.com/s/...)" 
-              rows="2" 
+            <textarea
+              id="singleUrl"
+              placeholder="Вставьте ссылку на песню Suno (https://suno.com/song/... или https://suno.com/s/...)"
+              rows="2"
+              spellcheck="false"
               required
             ></textarea>
           </div>
-          
+
           <div class="form-controls">
             <div class="format-select">
-              <label for="singleFormat">Формат аудио:</label>
+              <label for="singleFormat">Формат аудио</label>
               <select id="singleFormat">
-                <option value="original">Оригинал (M4A/WebM)</option>
                 <option value="mp3" selected>MP3</option>
                 <option value="wav">WAV</option>
+                <option value="original">Оригинал (M4A)</option>
               </select>
             </div>
-            <button type="submit" id="singleSubmitBtn" class="btn primary">Получить песню</button>
+            <button type="submit" id="singleSubmitBtn" class="btn primary">
+              <span class="btn-icon" aria-hidden="true">↓</span>
+              Получить песню
+            </button>
           </div>
         </form>
 
-        <div id="singleStatus" class="status-msg"></div>
+        <div id="singleStatus" class="status-msg" role="status" aria-live="polite"></div>
 
         <!-- Результат одиночной загрузки -->
         <div id="singleResult" class="result-card hidden">
           <div class="song-info">
-            <img id="songImage" src="" alt="Обложка" class="song-cover">
+            <div class="cover-wrap">
+              <img id="songImage" src="" alt="Обложка песни" class="song-cover">
+            </div>
             <div class="song-details">
+              <span class="result-label">Готово к скачиванию</span>
               <h3 id="songTitle">Название песни</h3>
               <p id="songArtist" class="meta">Автор</p>
               <p id="songDuration" class="meta">Длительность: --:--</p>
             </div>
           </div>
+
           <div class="download-actions">
-            <button id="downloadSingleBtn" class="btn success">Скачать файл</button>
-            <a id="sunoSourceLink" href="#" target="_blank" class="btn outline">Открыть в Suno ↗</a>
+            <button id="downloadSingleBtn" class="btn success">
+              <span class="btn-icon" aria-hidden="true">↓</span>
+              Скачать аудио
+            </button>
+            <a id="sunoSourceLink" href="#" target="_blank" rel="noopener" class="btn outline">Открыть в Suno ↗</a>
           </div>
+
+          <!-- Обложка / текст / видео -->
+          <section class="assets-panel" aria-labelledby="assetsTitle">
+            <div class="assets-head">
+              <h4 id="assetsTitle">Обложка, текст и видео</h4>
+              <span id="assetsStatus" class="assets-status">Загружаем дополнительные файлы…</span>
+            </div>
+
+            <div class="asset-actions">
+              <button type="button" id="downloadCoverBtn" class="asset-btn" disabled>
+                <span class="asset-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m3 16 5-4 4 3 3-2 6 4"/></svg>
+                </span>
+                <span class="asset-copy">
+                  <strong>Обложка</strong>
+                  <small id="coverFormat">JPG</small>
+                </span>
+                <span class="asset-arrow" aria-hidden="true">↓</span>
+              </button>
+
+              <button type="button" id="downloadLyricsBtn" class="asset-btn" disabled>
+                <span class="asset-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h5"/></svg>
+                </span>
+                <span class="asset-copy">
+                  <strong>Текст песни</strong>
+                  <small id="lyricsFormat">TXT</small>
+                </span>
+                <span class="asset-arrow" aria-hidden="true">↓</span>
+              </button>
+
+              <button type="button" id="downloadVideoBtn" class="asset-btn" disabled>
+                <span class="asset-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
+                </span>
+                <span class="asset-copy">
+                  <strong>Видео</strong>
+                  <small id="videoFormat">MP4</small>
+                </span>
+                <span class="asset-arrow" aria-hidden="true">↓</span>
+              </button>
+            </div>
+
+            <details id="lyricsPreview" class="lyrics-preview hidden">
+              <summary>Показать текст песни</summary>
+              <pre id="lyricsText"></pre>
+            </details>
+          </section>
         </div>
       </section>
 
@@ -81,28 +155,32 @@
       <section id="bulkTab" class="tab-panel">
         <form id="bulkForm" class="form">
           <div class="input-group">
-            <textarea 
-              id="bulkUrls" 
-              placeholder="Вставьте до 20 ссылок Suno (каждая ссылка с новой строки)" 
-              rows="6" 
+            <textarea
+              id="bulkUrls"
+              placeholder="Вставьте до 20 ссылок Suno (каждая с новой строки)"
+              rows="6"
+              spellcheck="false"
               required
             ></textarea>
           </div>
 
           <div class="form-controls">
             <div class="format-select">
-              <label for="bulkFormat">Формат аудио:</label>
+              <label for="bulkFormat">Формат аудио</label>
               <select id="bulkFormat">
-                <option value="original">Оригинал (M4A/WebM)</option>
                 <option value="mp3" selected>MP3</option>
                 <option value="wav">WAV</option>
+                <option value="original">Оригинал (M4A)</option>
               </select>
             </div>
-            <button type="submit" id="bulkSubmitBtn" class="btn primary">Обработать и скачать ZIP</button>
+            <button type="submit" id="bulkSubmitBtn" class="btn primary">
+              <span class="btn-icon" aria-hidden="true">⇩</span>
+              Обработать и скачать ZIP
+            </button>
           </div>
         </form>
 
-        <div id="bulkStatus" class="status-msg"></div>
+        <div id="bulkStatus" class="status-msg" role="status" aria-live="polite"></div>
 
         <!-- Прогресс пакетной загрузки -->
         <div id="bulkProgressContainer" class="progress-container hidden">
@@ -117,7 +195,8 @@
     </main>
 
     <footer class="footer">
-      <p>Работает на базе декодирования Suno. Развёрнуто на Render в 2026.</p>
+      <p>MP3 · WAV · обложка · текст · видео. Развёрнуто на Render в 2026.</p>
+      <p class="footer-note">Используйте файлы, на которые у вас есть права.</p>
     </footer>
   </div>
 
