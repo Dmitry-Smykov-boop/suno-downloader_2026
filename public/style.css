@@ -1912,6 +1912,7 @@ body.modal-open {
 }
 
 .about-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -1919,6 +1920,22 @@ body.modal-open {
   border-radius: 14px;
   border: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.035);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.about-card:hover {
+  border-color: rgba(255, 255, 255, 0.17);
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.about-num {
+  position: absolute;
+  top: 12px;
+  right: 13px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.28);
 }
 
 .about-icon {
@@ -1968,6 +1985,100 @@ body.modal-open {
 .about-actions .btn {
   flex: 1 1 auto;
   justify-content: center;
+}
+
+/* ---------- Как это работает ---------- */
+.steps {
+  padding: 22px;
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(150deg, rgba(255, 106, 61, 0.06), rgba(124, 140, 255, 0.07)),
+    rgba(0, 0, 0, 0.18);
+}
+
+.steps-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-bottom: 15px;
+}
+
+.steps-head h2 {
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+.steps-head p {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  list-style: none;
+}
+
+.step-card {
+  position: relative;
+  padding: 14px 15px 15px;
+  border-radius: 15px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.step-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--primary), transparent);
+  opacity: 0.75;
+}
+
+.step-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.step-index {
+  display: inline-grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  margin-bottom: 9px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 106, 61, 0.26);
+  background: rgba(255, 106, 61, 0.14);
+  color: #ffd9c9;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.step-card strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.step-card small {
+  display: block;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--muted);
 }
 
 /* ---------- Мобильные ---------- */
@@ -2116,6 +2227,15 @@ body.modal-open {
 
   .about-actions .btn {
     flex: 1 1 100%;
+  }
+
+  .steps {
+    padding: 18px;
+    border-radius: 20px;
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr;
   }
 
   .player {

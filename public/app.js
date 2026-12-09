@@ -571,11 +571,24 @@ const I18N = {
     "about.cover.desc": "JPG или PNG из CDN Suno",
     "about.responsive.title": "ПК и смартфоны",
     "about.responsive.desc": "Адаптивный интерфейс на любом экране",
+    "about.coverstudio.title": "AI Cover Studio",
+    "about.coverstudio.desc": "Создание собственных обложек",
+    "about.video.title": "AI Music Video",
+    "about.video.desc": "Создание клипов из своих песен",
     "about.free.title": "Без регистрации",
     "about.free.desc": "Прямые ссылки на файлы",
     "about.note": "Проект не связан с Suno AI. Используйте файлы, на которые у вас есть права.",
     "about.more": "Подробнее на downloadsuno.com",
-    "about.ok": "Понятно"
+    "about.ok": "Понятно",
+
+    "steps.title": "Как это работает",
+    "steps.subtitle": "Три шага — и файлы уже у вас",
+    "steps.one.title": "Вставьте ссылку",
+    "steps.one.desc": "Скопируйте адрес песни из Suno и вставьте его в поле выше.",
+    "steps.two.title": "Выберите формат",
+    "steps.two.desc": "MP3, WAV или оригинал — плюс обложка, текст и видео.",
+    "steps.three.title": "Скачайте файлы",
+    "steps.three.desc": "По отдельности или всё сразу одним ZIP-архивом."
   },
   en: {
     "page.title": "Suno Downloader 2026 – MP3, cover, lyrics and video",
@@ -714,11 +727,24 @@ const I18N = {
     "about.cover.desc": "JPG or PNG from the Suno CDN",
     "about.responsive.title": "Desktop and mobile",
     "about.responsive.desc": "Responsive interface on any screen",
+    "about.coverstudio.title": "AI Cover Studio",
+    "about.coverstudio.desc": "Create your own cover art",
+    "about.video.title": "AI Music Video",
+    "about.video.desc": "Turn your songs into music videos",
     "about.free.title": "No sign-up",
     "about.free.desc": "Direct links to your files",
     "about.note": "This project is not affiliated with Suno AI. Only use files you have the rights to.",
     "about.more": "Learn more at downloadsuno.com",
-    "about.ok": "Got it"
+    "about.ok": "Got it",
+
+    "steps.title": "How it works",
+    "steps.subtitle": "Three steps and your files are ready",
+    "steps.one.title": "Paste the link",
+    "steps.one.desc": "Copy a Suno song link and paste it into the field above.",
+    "steps.two.title": "Pick a format",
+    "steps.two.desc": "MP3, WAV or the original — plus cover art, lyrics and video.",
+    "steps.three.title": "Download files",
+    "steps.three.desc": "One by one or everything at once in a ZIP archive."
   }
 };
 
@@ -1164,7 +1190,7 @@ function downloadLyrics() {
   if (!song || !lyrics) return;
 
   const { blob, ext } = buildLyricsFile(song, lyricsExportFormat);
-  downloadBlob(blob, `[downloadsuno]${safeFilename(song.title)} - lyrics.${ext}`);
+  downloadBlob(blob, `${safeFilename(song.title)} - lyrics.${ext}`);
   showToast(tr("lyrics.downloaded", { format: ext.toUpperCase() }));
 }
 
@@ -1185,7 +1211,7 @@ function downloadExtra(kind) {
 
   const link = document.createElement("a");
   link.href = sameOriginMedia(asset.downloadUrl);
-  link.download = `[downloadsuno]${safeFilename(song.title)} - ${label}.${ext}`;
+  link.download = `${safeFilename(song.title)} - ${label}.${ext}`;
   link.rel = "noopener";
   document.body.appendChild(link);
   link.click();
@@ -1476,7 +1502,7 @@ async function downloadSelectedAudio() {
   setModalStatus("modal.preparing", { format: FORMAT_LABELS[selectedFormat] });
   try {
     const { blob, ext, fallback } = await getAudioForFormat(song, selectedFormat);
-    downloadBlob(blob, `[downloadsuno]${safeFilename(song.title)}.${ext}`);
+    downloadBlob(blob, `${safeFilename(song.title)}.${ext}`);
 
     const card = formatCards.find((c) => c.dataset.format === selectedFormat);
     const sizeEl = card?.querySelector("[data-size]");
@@ -1535,7 +1561,7 @@ async function downloadZip() {
 
     setModalStatus("modal.zipPacking");
     const zipBlob = await zip.generateAsync({ type: "blob", compression: "STORE" });
-    downloadBlob(zipBlob, `[downloadsuno]${base}.zip`);
+    downloadBlob(zipBlob, `${base}.zip`);
     setModalStatus("modal.doneZip", { size: humanSize(zipBlob.size) }, "success");
     showToast(tr("toast.zipReady", { size: humanSize(zipBlob.size) }));
     closeDownloadModal();
