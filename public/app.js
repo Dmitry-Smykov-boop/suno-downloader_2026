@@ -588,7 +588,117 @@ const I18N = {
     "steps.two.title": "Выберите формат",
     "steps.two.desc": "MP3, WAV или оригинал — плюс обложка, текст и видео.",
     "steps.three.title": "Скачайте файлы",
-    "steps.three.desc": "По отдельности или всё сразу одним ZIP-архивом."
+    "steps.three.desc": "По отдельности или всё сразу одним ZIP-архивом.",
+
+    "library.save": "В библиотеку",
+    "library.saved": "В библиотеке",
+    "library.added": "Добавлено в библиотеку",
+    "library.removed": "Удалено из библиотеки",
+    "library.search": "Поиск по библиотеке",
+    "library.favorites": "Избранное",
+    "library.empty": "Библиотека пока пуста",
+    "library.noResults": "Ничего не найдено",
+    "library.cleared": "Библиотека очищена",
+    "library.favOn": "Добавлено в избранное",
+    "library.favOff": "Убрано из избранного",
+    "player.library": "Библиотека",
+
+    "studios.title": "Творческая мастерская",
+    "studios.subtitle": "Обложка, обработка звука и клип — из загруженного трека",
+    "studios.cover.title": "Cover Studio",
+    "studios.cover.desc": "Редактор обложек: текст, размер, JPG/PNG",
+    "studios.audio.title": "Audio Studio",
+    "studios.audio.desc": "Обрезка, фейды, громкость и экспорт",
+    "studios.video.title": "Music Video Studio",
+    "studios.video.desc": "Клип из песни с обложкой и текстом",
+    "studio.needSong": "Сначала загрузите песню во вкладке «Одна песня».",
+    "studio.ready": "Готово",
+
+    "cover.studio.title": "Редактор обложки",
+    "cover.studio.lead": "Добавьте название и исполнителя, измените размер и сохраните готовую обложку.",
+    "cover.preview": "Предпросмотр",
+    "cover.songTitle": "Название песни",
+    "cover.artist": "Исполнитель",
+    "cover.size": "Размер",
+    "cover.size.square3000": "1:1 · 3000×3000",
+    "cover.size.square1000": "1:1 · 1000×1000",
+    "cover.size.landscape": "16:9 · 1920×1080",
+    "cover.size.story": "9:16 · 1080×1920",
+    "cover.position": "Позиция текста",
+    "cover.position.bottom": "Снизу",
+    "cover.position.center": "По центру",
+    "cover.position.top": "Сверху",
+    "cover.darken": "Затемнение",
+    "cover.upload": "Своя обложка",
+    "cover.uploadHint": "JPG или PNG",
+    "cover.saved": "Обложка сохранена: {format}",
+    "cover.exportError": "Не удалось сохранить обложку: {message}",
+
+    "audio.studio.title": "Обработка аудио",
+    "audio.studio.lead": "Обрежьте трек, добавьте плавные фейды и сохраните WAV или MP3.",
+    "audio.studio.loading": "Загружаем аудио…",
+    "audio.studio.start": "Начало",
+    "audio.studio.end": "Конец",
+    "audio.studio.fadeIn": "Фейд-ин, с",
+    "audio.studio.fadeOut": "Фейд-аут, с",
+    "audio.studio.gain": "Громкость",
+    "audio.studio.preview": "Прослушать",
+    "audio.studio.previewing": "Прослушивание…",
+    "audio.studio.decoding": "Декодируем аудио…",
+    "audio.studio.processing": "Обрабатываем…",
+    "audio.studio.ready": "Готово к экспорту",
+    "audio.studio.done": "Сохранено: {format} · {size}",
+    "audio.studio.error": "Не удалось обработать аудио: {message}",
+    "audio.studio.tooShort": "Выберите диапазон длиннее 0,5 секунды.",
+    "audio.studio.noAudio": "Не удалось декодировать аудио в браузере.",
+    "audio.studio.previewError": "Не удалось воспроизвести результат.",
+
+    "video.studio.title": "Клип из песни",
+    "video.studio.lead": "Обложка, название и живая анимация — готовый клип можно сохранить в WebM.",
+    "video.songTitle": "Название",
+    "video.artist": "Исполнитель",
+    "video.style": "Стиль",
+    "video.style.bars": "Эквалайзер",
+    "video.style.vinyl": "Винил",
+    "video.style.waves": "Волны",
+    "video.duration": "Длительность",
+    "video.duration.full": "Полная",
+    "video.lyrics": "Показывать текст песни",
+    "video.preview": "Предпросмотр",
+    "video.render": "Создать видео",
+    "video.stop": "Остановить",
+    "video.note": "Экспорт идёт в WebM (видео + звук) и занимает время, равное длительности ролика.",
+    "video.studio.preparing": "Готовим запись…",
+    "video.studio.recording": "Записываем видео… {time}",
+    "video.studio.done": "Видео сохранено: {size}",
+    "video.studio.error": "Не удалось создать видео: {message}",
+    "video.studio.unsupported": "Браузер не поддерживает запись видео.",
+    "video.studio.stopped": "Запись остановлена",
+    "video.studio.previewing": "Предпросмотр — без записи",
+
+    "zip.pro.eyebrow": "ZIP PRO",
+    "zip.pro.title": "Полноценный архив",
+    "zip.pro.lead": "Аудио, обложка, текст, видео и служебные файлы — в одной аккуратной папке.",
+    "zip.pro.audio": "Формат аудио",
+    "zip.pro.lyrics": "Формат текста",
+    "zip.pro.metadataHint": "Название, автор, ссылка",
+    "zip.pro.readmeHint": "Описание архива",
+    "zip.pro.folder": "Папка с названием",
+    "zip.pro.folderHint": "Всё внутри одной папки",
+    "zip.pro.build": "Собрать ZIP PRO",
+    "zip.pro.cancel": "Отмена",
+    "zip.pro.preparing": "Готовим ZIP PRO…",
+    "zip.pro.cover": "Добавляем обложку…",
+    "zip.pro.video": "Добавляем видео…",
+    "zip.pro.packing": "Упаковываем архив…",
+    "zip.pro.done": "ZIP PRO готов · {size}",
+    "zip.pro.error": "Не удалось собрать ZIP PRO: {message}",
+    "zip.pro.nothing": "Выберите хотя бы один файл.",
+    "zip.pro.added": "Добавлено в ZIP PRO: {count}",
+
+    "download.retry": "Повторная попытка…",
+    "download.failed": "Не удалось скачать файл: {message}",
+    "download.saved": "Сохранено: {name} · {size}"
   },
   en: {
     "page.title": "Suno Downloader 2026 – MP3, cover, lyrics and video",
@@ -744,7 +854,117 @@ const I18N = {
     "steps.two.title": "Pick a format",
     "steps.two.desc": "MP3, WAV or the original — plus cover art, lyrics and video.",
     "steps.three.title": "Download files",
-    "steps.three.desc": "One by one or everything at once in a ZIP archive."
+    "steps.three.desc": "One by one or everything at once in a ZIP archive.",
+
+    "library.save": "Save to library",
+    "library.saved": "In library",
+    "library.added": "Added to the library",
+    "library.removed": "Removed from the library",
+    "library.search": "Search the library",
+    "library.favorites": "Favorites",
+    "library.empty": "Your library is empty",
+    "library.noResults": "Nothing found",
+    "library.cleared": "Library cleared",
+    "library.favOn": "Added to favorites",
+    "library.favOff": "Removed from favorites",
+    "player.library": "Library",
+
+    "studios.title": "Creative studio",
+    "studios.subtitle": "Cover art, audio editing and a music video — from the loaded track",
+    "studios.cover.title": "Cover Studio",
+    "studios.cover.desc": "Cover editor: text, size, JPG/PNG",
+    "studios.audio.title": "Audio Studio",
+    "studios.audio.desc": "Trim, fades, gain and export",
+    "studios.video.title": "Music Video Studio",
+    "studios.video.desc": "A music video with cover and lyrics",
+    "studio.needSong": "Load a song in the “Single song” tab first.",
+    "studio.ready": "Done",
+
+    "cover.studio.title": "Cover editor",
+    "cover.studio.lead": "Add the title and artist, pick a size and save the finished cover.",
+    "cover.preview": "Preview",
+    "cover.songTitle": "Song title",
+    "cover.artist": "Artist",
+    "cover.size": "Size",
+    "cover.size.square3000": "1:1 · 3000×3000",
+    "cover.size.square1000": "1:1 · 1000×1000",
+    "cover.size.landscape": "16:9 · 1920×1080",
+    "cover.size.story": "9:16 · 1080×1920",
+    "cover.position": "Text position",
+    "cover.position.bottom": "Bottom",
+    "cover.position.center": "Center",
+    "cover.position.top": "Top",
+    "cover.darken": "Darkening",
+    "cover.upload": "Custom cover",
+    "cover.uploadHint": "JPG or PNG",
+    "cover.saved": "Cover saved: {format}",
+    "cover.exportError": "Could not save the cover: {message}",
+
+    "audio.studio.title": "Audio editing",
+    "audio.studio.lead": "Trim the track, add smooth fades and export WAV or MP3.",
+    "audio.studio.loading": "Loading audio…",
+    "audio.studio.start": "Start",
+    "audio.studio.end": "End",
+    "audio.studio.fadeIn": "Fade in, s",
+    "audio.studio.fadeOut": "Fade out, s",
+    "audio.studio.gain": "Gain",
+    "audio.studio.preview": "Preview",
+    "audio.studio.previewing": "Playing…",
+    "audio.studio.decoding": "Decoding audio…",
+    "audio.studio.processing": "Processing…",
+    "audio.studio.ready": "Ready to export",
+    "audio.studio.done": "Saved: {format} · {size}",
+    "audio.studio.error": "Could not process the audio: {message}",
+    "audio.studio.tooShort": "Select a range longer than 0.5 seconds.",
+    "audio.studio.noAudio": "Could not decode the audio in this browser.",
+    "audio.studio.previewError": "Could not play the result.",
+
+    "video.studio.title": "Song music video",
+    "video.studio.lead": "Cover art, title and live animation — save the finished clip as WebM.",
+    "video.songTitle": "Title",
+    "video.artist": "Artist",
+    "video.style": "Style",
+    "video.style.bars": "Equalizer",
+    "video.style.vinyl": "Vinyl",
+    "video.style.waves": "Waves",
+    "video.duration": "Duration",
+    "video.duration.full": "Full",
+    "video.lyrics": "Show song lyrics",
+    "video.preview": "Preview",
+    "video.render": "Create video",
+    "video.stop": "Stop",
+    "video.note": "Export is WebM (video + audio) and takes as long as the clip duration.",
+    "video.studio.preparing": "Preparing the recording…",
+    "video.studio.recording": "Recording video… {time}",
+    "video.studio.done": "Video saved: {size}",
+    "video.studio.error": "Could not create the video: {message}",
+    "video.studio.unsupported": "This browser does not support video recording.",
+    "video.studio.stopped": "Recording stopped",
+    "video.studio.previewing": "Preview — not recording",
+
+    "zip.pro.eyebrow": "ZIP PRO",
+    "zip.pro.title": "The complete archive",
+    "zip.pro.lead": "Audio, cover, lyrics, video and metadata — in one tidy folder.",
+    "zip.pro.audio": "Audio format",
+    "zip.pro.lyrics": "Lyrics format",
+    "zip.pro.metadataHint": "Title, artist, source link",
+    "zip.pro.readmeHint": "Archive description",
+    "zip.pro.folder": "Folder with the title",
+    "zip.pro.folderHint": "Everything inside one folder",
+    "zip.pro.build": "Build ZIP PRO",
+    "zip.pro.cancel": "Cancel",
+    "zip.pro.preparing": "Preparing ZIP PRO…",
+    "zip.pro.cover": "Adding cover art…",
+    "zip.pro.video": "Adding video…",
+    "zip.pro.packing": "Packing the archive…",
+    "zip.pro.done": "ZIP PRO ready · {size}",
+    "zip.pro.error": "Could not build ZIP PRO: {message}",
+    "zip.pro.nothing": "Select at least one file.",
+    "zip.pro.added": "Added to ZIP PRO: {count}",
+
+    "download.retry": "Retrying…",
+    "download.failed": "Could not download the file: {message}",
+    "download.saved": "Saved: {name} · {size}"
   }
 };
 
@@ -862,6 +1082,81 @@ const clearPlaylistBtn = $("clearPlaylistBtn");
 const playerTabs = Array.from(document.querySelectorAll(".player-tab"));
 const lyricsChips = Array.from(document.querySelectorAll(".lyrics-chip"));
 
+const saveToLibraryBtn = $("saveToLibraryBtn");
+const saveToLibraryLabel = $("saveToLibraryLabel");
+const libraryCountEl = $("libraryCount");
+const libraryTools = $("libraryTools");
+const librarySearch = $("librarySearch");
+const libraryFavBtn = $("libraryFavBtn");
+const playerLibraryEl = $("playerLibrary");
+const studioCards = Array.from(document.querySelectorAll(".studio-card"));
+
+const zipProModal = $("zipProModal");
+const zipProClose = $("zipProClose");
+const zipProCancelBtn = $("zipProCancelBtn");
+const zipProBuildBtn = $("zipProBuildBtn");
+const zipProStatus = $("zipProStatus");
+const zipProFormat = $("zipProFormat");
+const zipProLyrics = $("zipProLyrics");
+const zipProCover = $("zipProCover");
+const zipProLyricsCheck = $("zipProLyricsCheck");
+const zipProVideo = $("zipProVideo");
+const zipProMetadata = $("zipProMetadata");
+const zipProReadme = $("zipProReadme");
+const zipProFolder = $("zipProFolder");
+const zipProCoverHint = $("zipProCoverHint");
+const zipProLyricsHint = $("zipProLyricsHint");
+const zipProVideoHint = $("zipProVideoHint");
+
+const coverStudioModal = $("coverStudioModal");
+const coverStudioClose = $("coverStudioClose");
+const coverCanvas = $("coverCanvas");
+const coverTitleInput = $("coverTitleInput");
+const coverArtistInput = $("coverArtistInput");
+const coverSize = $("coverSize");
+const coverPosition = $("coverPosition");
+const coverOverlay = $("coverOverlay");
+const coverUpload = $("coverUpload");
+const coverDownloadJpg = $("coverDownloadJpg");
+const coverDownloadPng = $("coverDownloadPng");
+const coverStudioStatus = $("coverStudioStatus");
+
+const audioStudioModal = $("audioStudioModal");
+const audioStudioClose = $("audioStudioClose");
+const audioStudioCover = $("audioStudioCover");
+const audioStudioSongTitle = $("audioStudioSongTitle");
+const audioStudioSongArtist = $("audioStudioSongArtist");
+const audioStudioSongDuration = $("audioStudioSongDuration");
+const audioWaveform = $("audioWaveform");
+const audioWaveformLoading = $("audioWaveformLoading");
+const trimStart = $("trimStart");
+const trimEnd = $("trimEnd");
+const trimStartLabel = $("trimStartLabel");
+const trimEndLabel = $("trimEndLabel");
+const audioFadeIn = $("audioFadeIn");
+const audioFadeOut = $("audioFadeOut");
+const audioGain = $("audioGain");
+const audioGainLabel = $("audioGainLabel");
+const audioPreviewBtn = $("audioPreviewBtn");
+const audioWavBtn = $("audioWavBtn");
+const audioMp3Btn = $("audioMp3Btn");
+const audioStudioStatus = $("audioStudioStatus");
+const audioStudioPreview = $("audioStudioPreview");
+
+const videoStudioModal = $("videoStudioModal");
+const videoStudioClose = $("videoStudioClose");
+const videoCanvas = $("videoCanvas");
+const videoTitleInput = $("videoTitleInput");
+const videoArtistInput = $("videoArtistInput");
+const videoStyle = $("videoStyle");
+const videoDuration = $("videoDuration");
+const videoLyricsCheck = $("videoLyricsCheck");
+const videoPreviewBtn = $("videoPreviewBtn");
+const videoRenderBtn = $("videoRenderBtn");
+const videoStopBtn = $("videoStopBtn");
+const videoStudioStatus = $("videoStudioStatus");
+const videoStudioAudio = $("videoStudioAudio");
+
 // --- Состояние ---
 let currentSingleResult = null;
 let selectedFormat = "mp3";
@@ -873,6 +1168,43 @@ let aboutLastFocus = null;
 let singleStatusState = null;
 let bulkStatusState = null;
 let modalStatusState = null;
+
+let library = [];
+let libraryQuery = "";
+let libraryFavOnly = false;
+
+let zipProSong = null;
+let zipProBusy = false;
+
+let coverStudioSong = null;
+let coverStudioImage = null;
+let coverStudioUploadUrl = null;
+
+let audioStudioSong = null;
+let audioStudioBuffer = null;
+let audioStudioProcessedBlob = null;
+let audioStudioBusy = false;
+
+let videoStudioSong = null;
+let videoStudioImage = null;
+let videoStudioFrame = 0;
+let videoStudioRaf = 0;
+let videoStudioAudioCtx = null;
+let videoStudioRecorder = null;
+let videoStudioChunks = [];
+let videoStudioRecording = false;
+let videoStudioStartedAt = 0;
+let videoStudioStopTimer = 0;
+let videoStudioPreviewing = false;
+
+try {
+  const savedLibrary = JSON.parse(localStorage.getItem("suno-library") || "[]");
+  if (Array.isArray(savedLibrary)) {
+    library = savedLibrary.filter((item) => item && item.id && item.url);
+  }
+} catch {
+  library = [];
+}
 
 try {
   const savedFormat = localStorage.getItem("suno-format");
@@ -938,6 +1270,139 @@ function updateDownloadHint() {
 }
 
 // ============================================================
+// Библиотека
+// ============================================================
+function libraryId(song) {
+  return song.contentId || song.sourceUrl;
+}
+
+function saveLibrary() {
+  try {
+    localStorage.setItem("suno-library", JSON.stringify(library));
+  } catch {
+    /* ignore */
+  }
+}
+
+function libraryHas(songOrId) {
+  const id = typeof songOrId === "string" ? songOrId : libraryId(songOrId);
+  return library.some((entry) => entry.id === id);
+}
+
+function songToLibraryEntry(song) {
+  return {
+    id: libraryId(song),
+    title: song.title || tr("result.untitled"),
+    artist: song.artist || song.sharerDisplayName || tr("result.unknownArtist"),
+    image: song.image || "",
+    duration: Number(song.duration) || 0,
+    url: song.sourceUrl,
+    favorite: false,
+    addedAt: Date.now(),
+  };
+}
+
+function addSongToLibrary(song) {
+  if (!song) return;
+  const id = libraryId(song);
+  if (libraryHas(id)) {
+    removeFromLibrary(id);
+    return;
+  }
+  library.unshift(songToLibraryEntry(song));
+  saveLibrary();
+  renderLibrary();
+  refreshLibraryButton();
+  showToast(tr("library.added"));
+}
+
+function removeFromLibrary(id) {
+  library = library.filter((entry) => entry.id !== id);
+  saveLibrary();
+  renderLibrary();
+  refreshLibraryButton();
+}
+
+function toggleLibraryFavorite(id) {
+  const entry = library.find((item) => item.id === id);
+  if (!entry) return;
+  entry.favorite = !entry.favorite;
+  saveLibrary();
+  renderLibrary();
+  showToast(tr(entry.favorite ? "library.favOn" : "library.favOff"));
+}
+
+function refreshLibraryButton() {
+  if (!saveToLibraryBtn || !saveToLibraryLabel) return;
+  const saved = currentSingleResult ? libraryHas(currentSingleResult) : false;
+  saveToLibraryBtn.classList.toggle("is-saved", saved);
+  saveToLibraryBtn.setAttribute("aria-pressed", String(saved));
+  saveToLibraryLabel.textContent = tr(saved ? "library.saved" : "library.save");
+  const icon = saveToLibraryBtn.querySelector(".btn-icon");
+  if (icon) icon.textContent = saved ? "★" : "☆";
+}
+
+// ============================================================
+// Медиа и загрузки
+// ============================================================
+function proxiedMediaUrl(url) {
+  if (!url) return "";
+  try {
+    const parsed = new URL(url, window.location.origin);
+    if (parsed.pathname === "/api/media") return parsed.pathname + parsed.search;
+    if (parsed.origin === window.location.origin) return parsed.href;
+    return "/api/media?url=" + encodeURIComponent(parsed.href);
+  } catch {
+    return url;
+  }
+}
+
+async function fetchBlobWithRetry(url, { attempts = 3, timeout = 25000 } = {}) {
+  let lastError = null;
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeout);
+    try {
+      const resp = await fetch(proxiedMediaUrl(url), { signal: controller.signal });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const blob = await resp.blob();
+      if (!blob.size) throw new Error("empty file");
+      return blob;
+    } catch (err) {
+      lastError = err;
+      if (attempt < attempts - 1) {
+        await new Promise((resolve) => setTimeout(resolve, 350 * (attempt + 1)));
+      }
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  throw lastError || new Error("download failed");
+}
+
+function loadImageViaProxy(url) {
+  return new Promise((resolve, reject) => {
+    if (!url) {
+      reject(new Error("no image"));
+      return;
+    }
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error("image load failed"));
+    img.src = proxiedMediaUrl(url);
+  });
+}
+
+function dataUrlToBlob(dataUrl) {
+  const [head, body] = dataUrl.split(",");
+  const mime = /data:([^;]+)/.exec(head)?.[1] || "application/octet-stream";
+  const binary = atob(body);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return new Blob([bytes], { type: mime });
+}
+
+// ============================================================
 // Язык
 // ============================================================
 function applyI18n() {
@@ -976,7 +1441,11 @@ function applyI18n() {
 
   renderQueue();
   renderHistory();
+  renderLibrary();
+  refreshLibraryButton();
   updatePlayerNow();
+
+  if (zipProSong) updateZipProAvailability(zipProSong);
 
   if (singleStatusState) {
     setSingleStatus(singleStatusState.key, singleStatusState.vars, singleStatusState.type);
@@ -1194,7 +1663,7 @@ function downloadLyrics() {
   showToast(tr("lyrics.downloaded", { format: ext.toUpperCase() }));
 }
 
-function downloadExtra(kind) {
+async function downloadExtra(kind) {
   const song = currentSingleResult;
   if (!song || !song.extras) return;
 
@@ -1208,14 +1677,23 @@ function downloadExtra(kind) {
   const rawExt = String(asset.extension || (kind === "image" ? "jpg" : "mp4"));
   const ext = rawExt.replace(/[^a-z0-9]/gi, "").slice(0, 12) || "bin";
   const label = kind === "image" ? "cover" : "video";
+  const filename = `${safeFilename(song.title)} - ${label}.${ext}`;
 
-  const link = document.createElement("a");
-  link.href = sameOriginMedia(asset.downloadUrl);
-  link.download = `${safeFilename(song.title)} - ${label}.${ext}`;
-  link.rel = "noopener";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
+  try {
+    const blob = await fetchBlobWithRetry(asset.downloadUrl, { attempts: 3, timeout: 60000 });
+    downloadBlob(blob, filename);
+    showToast(tr("download.saved", { name: filename, size: humanSize(blob.size) }));
+  } catch (err) {
+    // Последняя попытка — отдать ссылку браузеру напрямую.
+    const link = document.createElement("a");
+    link.href = proxiedMediaUrl(asset.downloadUrl);
+    link.download = filename;
+    link.rel = "noopener";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    showToast(tr("download.failed", { message: err.message }), "error");
+  }
 }
 
 downloadCoverBtn.addEventListener("click", () => downloadExtra("image"));
@@ -1268,6 +1746,7 @@ async function loadSingleSong(url, { autoplay = false } = {}) {
     currentSingleResult = song;
 
     updateSingleHeader(song);
+    refreshLibraryButton();
     songImage.src = song.image || "";
     songImage.style.display = song.image ? "block" : "none";
 
@@ -1470,7 +1949,7 @@ async function getAudioForFormat(song, format) {
   if (song.formatCache[format]) return song.formatCache[format];
 
   const asset = song.assets[0];
-  const rawBlob = asset.blob || (await (await fetch(asset.downloadUrl)).blob());
+  const rawBlob = asset.blob || (await fetchBlobWithRetry(asset.downloadUrl, { attempts: 3, timeout: 90000 }));
   const result = await convertAudio(rawBlob, format, asset.extension, {
     contentId: song.contentId,
     serverAudio: song.serverAudio
@@ -1480,11 +1959,7 @@ async function getAudioForFormat(song, format) {
 }
 
 async function fetchAssetBlob(url) {
-  const resp = await fetch(sameOriginMedia(url));
-  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-  const blob = await resp.blob();
-  if (!blob.size) throw new Error("empty file");
-  return blob;
+  return fetchBlobWithRetry(url, { attempts: 3, timeout: 60000 });
 }
 
 function setModalBusy(busy) {
@@ -1946,11 +2421,121 @@ function renderHistory() {
   });
 }
 
+function playLibraryEntry(entry) {
+  const liveIndex = queue.findIndex((track) => track.id === entry.id);
+  if (liveIndex >= 0) {
+    selectTrack(liveIndex, { autoplay: true });
+    return;
+  }
+  document.querySelector('.tab-button[data-tab="single"]')?.click();
+  $("singleUrl").value = entry.url;
+  void loadSingleSong(entry.url, { autoplay: true });
+}
+
+function libraryItem(entry) {
+  const li = document.createElement("li");
+  li.className = "player-item";
+  li.tabIndex = 0;
+
+  const cover = document.createElement("img");
+  cover.className = "player-item-cover";
+  cover.alt = "";
+  if (entry.image) cover.src = entry.image;
+  else cover.style.visibility = "hidden";
+
+  const body = document.createElement("div");
+  body.className = "player-item-body";
+
+  const title = document.createElement("span");
+  title.className = "player-item-title";
+  title.textContent = entry.title || tr("result.untitled");
+
+  const meta = document.createElement("span");
+  meta.className = "player-item-meta";
+  meta.textContent = entry.artist || tr("result.unknownArtist");
+
+  body.append(title, meta);
+
+  const duration = document.createElement("span");
+  duration.className = "player-item-duration";
+  duration.textContent = formatDuration(entry.duration);
+
+  const like = document.createElement("button");
+  like.type = "button";
+  like.className = "player-item-like" + (entry.favorite ? " is-fav" : "");
+  like.setAttribute("aria-label", tr(entry.favorite ? "library.favOff" : "library.favOn"));
+  like.setAttribute("aria-pressed", String(!!entry.favorite));
+  like.textContent = "★";
+  like.addEventListener("click", (event) => {
+    event.stopPropagation();
+    toggleLibraryFavorite(entry.id);
+  });
+
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.className = "player-item-remove";
+  remove.setAttribute("aria-label", "×");
+  remove.textContent = "×";
+  remove.addEventListener("click", (event) => {
+    event.stopPropagation();
+    removeFromLibrary(entry.id);
+    showToast(tr("library.removed"));
+  });
+
+  const play = () => playLibraryEntry(entry);
+  li.append(cover, body, duration, like, remove);
+  li.addEventListener("click", play);
+  li.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      play();
+    }
+  });
+
+  return li;
+}
+
+function renderLibrary() {
+  if (!playerLibraryEl) return;
+  if (libraryCountEl) libraryCountEl.textContent = String(library.length);
+
+  const query = libraryQuery.trim().toLowerCase();
+  const filtered = library.filter((entry) => {
+    if (libraryFavOnly && !entry.favorite) return false;
+    if (!query) return true;
+    return `${entry.title || ""} ${entry.artist || ""}`.toLowerCase().includes(query);
+  });
+
+  playerLibraryEl.innerHTML = "";
+
+  if (!library.length) {
+    const li = document.createElement("li");
+    li.className = "player-empty";
+    li.textContent = tr("library.empty");
+    playerLibraryEl.appendChild(li);
+    return;
+  }
+
+  if (!filtered.length) {
+    const li = document.createElement("li");
+    li.className = "player-empty";
+    li.textContent = tr("library.noResults");
+    playerLibraryEl.appendChild(li);
+    return;
+  }
+
+  filtered.forEach((entry) => {
+    playerLibraryEl.appendChild(libraryItem(entry));
+  });
+}
+
 function switchPlaylist(name) {
   activePlaylist = name;
   playerTabs.forEach((tab) => tab.classList.toggle("active", tab.dataset.ptab === name));
   playerQueueEl.classList.toggle("hidden", name !== "queue");
   playerHistoryEl.classList.toggle("hidden", name !== "history");
+  playerLibraryEl.classList.toggle("hidden", name !== "library");
+  libraryTools.classList.toggle("hidden", name !== "library");
 }
 
 playerPlay.addEventListener("click", togglePlayback);
@@ -2018,12 +2603,34 @@ clearPlaylistBtn.addEventListener("click", () => {
     stopPlayer();
     renderQueue();
     showToast(tr("player.clearedQueue"));
-  } else {
+  } else if (activePlaylist === "history") {
     playerHistory = [];
     saveHistory();
     renderHistory();
     showToast(tr("player.clearedHistory"));
+  } else {
+    library = [];
+    saveLibrary();
+    renderLibrary();
+    refreshLibraryButton();
+    showToast(tr("library.cleared"));
   }
+});
+
+librarySearch.addEventListener("input", () => {
+  libraryQuery = librarySearch.value;
+  renderLibrary();
+});
+
+libraryFavBtn.addEventListener("click", () => {
+  libraryFavOnly = !libraryFavOnly;
+  libraryFavBtn.classList.toggle("is-active", libraryFavOnly);
+  libraryFavBtn.setAttribute("aria-pressed", String(libraryFavOnly));
+  renderLibrary();
+});
+
+saveToLibraryBtn.addEventListener("click", () => {
+  if (currentSingleResult) addSongToLibrary(currentSingleResult);
 });
 
 const savedVolumeRaw = (() => {
@@ -2200,5 +2807,335 @@ document.querySelectorAll(".lang-btn").forEach((btn) => {
 });
 
 switchPlaylist("queue");
-if (playerHistory.length) playerCard.classList.remove("hidden");
+if (playerHistory.length || library.length) playerCard.classList.remove("hidden");
 applyI18n();
+
+
+// ============================================================
+// Studio tools: functional handlers (Cover / Audio / Music Video / ZIP PRO)
+// ============================================================
+function showStudioModal(modal) {
+  if (!modal) return;
+  modal.classList.remove("hidden");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("modal-open");
+}
+function hideStudioModal(modal) {
+  if (!modal) return;
+  modal.classList.add("hidden");
+  modal.setAttribute("aria-hidden", "true");
+  const anyOpen = [aboutModal, downloadModal, zipProModal, coverStudioModal, audioStudioModal, videoStudioModal]
+    .some((el) => el && !el.classList.contains("hidden"));
+  if (!anyOpen) document.body.classList.remove("modal-open");
+}
+function studioStatus(el, message, error = false) {
+  if (!el) return;
+  el.textContent = message || "";
+  el.classList.toggle("error", !!error);
+  el.classList.toggle("success", !!message && !error);
+}
+function studioSong() {
+  return currentSingleResult || modalSong || null;
+}
+function studioImageUrl(song) {
+  return song?.extras?.image?.downloadUrl || song?.image || "";
+}
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    if (!src) return reject(new Error("У этой песни нет обложки."));
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error("Не удалось загрузить изображение обложки."));
+    img.src = src;
+  });
+}
+function coverDimensions() {
+  const sizes = {
+    square3000: [3000, 3000], square1000: [1000, 1000],
+    landscape: [1920, 1080], story: [1080, 1920]
+  };
+  return sizes[coverSize.value] || sizes.square3000;
+}
+function drawCoverPreview() {
+  if (!coverCanvas) return;
+  const ctx = coverCanvas.getContext("2d");
+  const w = coverCanvas.width, h = coverCanvas.height;
+  ctx.clearRect(0, 0, w, h);
+  if (coverStudioImage) {
+    const scale = Math.max(w / coverStudioImage.width, h / coverStudioImage.height);
+    const sw = w / scale, sh = h / scale;
+    ctx.drawImage(coverStudioImage, (coverStudioImage.width-sw)/2, (coverStudioImage.height-sh)/2, sw, sh, 0, 0, w, h);
+  } else {
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, "#ff6a3d"); g.addColorStop(.52, "#7c5cff"); g.addColorStop(1, "#101426");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    for (let i=0;i<18;i++) {
+      ctx.beginPath(); ctx.arc((i*97)%w, (i*151)%h, 18+(i%5)*13, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(255,255,255,${.025+(i%4)*.012})`; ctx.fill();
+    }
+  }
+  const shade = Number(coverOverlay.value || 0)/100;
+  const grad = ctx.createLinearGradient(0, 0, 0, h);
+  grad.addColorStop(0, `rgba(0,0,0,${shade*.45})`);
+  grad.addColorStop(1, `rgba(0,0,0,${shade})`);
+  ctx.fillStyle = grad; ctx.fillRect(0,0,w,h);
+  const title = coverTitleInput.value.trim();
+  const artist = coverArtistInput.value.trim();
+  const pos = coverPosition.value;
+  const y = pos === "top" ? h*.19 : pos === "center" ? h*.55 : h*.78;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.shadowColor = "rgba(0,0,0,.65)"; ctx.shadowBlur = 14;
+  ctx.fillStyle = "#fff";
+  ctx.font = `800 ${Math.round(w*.075)}px Arial`;
+  const maxWidth = w*.84;
+  const words = (title || "YOUR SONG").split(/\s+/);
+  let lines=[], line="";
+  for (const word of words) {
+    const test = line ? `${line} ${word}` : word;
+    if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line=word; } else line=test;
+  }
+  if (line) lines.push(line);
+  const lineH = w*.09;
+  lines.slice(0,3).forEach((v,i)=>ctx.fillText(v,w/2,y+i*lineH));
+  ctx.shadowBlur = 5; ctx.font = `600 ${Math.round(w*.032)}px Arial`;
+  if (artist) ctx.fillText(artist,w/2,y+Math.min(lines.length,3)*lineH+w*.045);
+  ctx.shadowBlur = 0;
+}
+async function openCoverStudio() {
+  const song = studioSong();
+  if (!song) { showToast("Сначала загрузите песню.", "error"); return; }
+  coverTitleInput.value = song.title || "";
+  coverArtistInput.value = song.artist || song.sharerDisplayName || "";
+  coverStudioImage = null;
+  coverUpload.value = "";
+  studioStatus(coverStudioStatus, "");
+  try {
+    await loadSingleExtras(song);
+    const src = studioImageUrl(song);
+    if (src) coverStudioImage = await loadImage(src);
+  } catch (e) { console.warn("Cover Studio image:", e); }
+  drawCoverPreview();
+  showStudioModal(coverStudioModal);
+}
+function exportCover(type) {
+  try {
+    const [w,h] = coverDimensions();
+    const out = document.createElement("canvas"); out.width=w; out.height=h;
+    const ctx = out.getContext("2d");
+    if (coverStudioImage) {
+      const scale=Math.max(w/coverStudioImage.width,h/coverStudioImage.height);
+      const sw=w/scale,sh=h/scale;
+      ctx.drawImage(coverStudioImage,(coverStudioImage.width-sw)/2,(coverStudioImage.height-sh)/2,sw,sh,0,0,w,h);
+    } else {
+      const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,"#ff6a3d");g.addColorStop(.52,"#7c5cff");g.addColorStop(1,"#101426");ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+    }
+    const shade=Number(coverOverlay.value||0)/100,overlay=ctx.createLinearGradient(0,0,0,h);
+    overlay.addColorStop(0,`rgba(0,0,0,${shade*.45})`);overlay.addColorStop(1,`rgba(0,0,0,${shade})`);ctx.fillStyle=overlay;ctx.fillRect(0,0,w,h);
+    const title=coverTitleInput.value.trim(),artist=coverArtistInput.value.trim(),pos=coverPosition.value;
+    const y=pos==="top"?h*.19:pos==="center"?h*.55:h*.78;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#fff";ctx.shadowColor="rgba(0,0,0,.7)";ctx.shadowBlur=Math.max(8,w*.012);
+    ctx.font=`800 ${Math.round(w*.075)}px Arial`;const max=w*.84;let lines=[],line="";
+    for(const word of (title||"YOUR SONG").split(/\s+/)){const test=line?`${line} ${word}`:word;if(ctx.measureText(test).width>max&&line){lines.push(line);line=word;}else line=test;}if(line)lines.push(line);
+    const lineH=w*.09;lines.slice(0,3).forEach((v,i)=>ctx.fillText(v,w/2,y+i*lineH));
+    if(artist){ctx.font=`600 ${Math.round(w*.032)}px Arial`;ctx.fillText(artist,w/2,y+Math.min(lines.length,3)*lineH+w*.045,max);}
+    ctx.shadowBlur=0;
+    out.toBlob((blob) => {
+      if (!blob) return studioStatus(coverStudioStatus,"Не удалось создать файл.",true);
+      downloadBlob(blob, `${safeFilename(coverTitleInput.value || "cover")}.${type}`);
+      studioStatus(coverStudioStatus, `Обложка сохранена: ${w}×${h} ${type.toUpperCase()}.`);
+    }, type === "jpg" ? "image/jpeg" : "image/png", .94);
+  } catch(e) { studioStatus(coverStudioStatus,e.message,true); }
+}
+coverTitleInput.addEventListener("input", drawCoverPreview);
+coverArtistInput.addEventListener("input", drawCoverPreview);
+coverSize.addEventListener("change", drawCoverPreview);
+coverPosition.addEventListener("change", drawCoverPreview);
+coverOverlay.addEventListener("input", drawCoverPreview);
+coverUpload.addEventListener("change", async () => {
+  const file=coverUpload.files?.[0]; if(!file) return;
+  if (!file.type.startsWith("image/")) return studioStatus(coverStudioStatus,"Выберите изображение JPG или PNG.",true);
+  try { coverStudioImage=await loadImage(URL.createObjectURL(file)); drawCoverPreview(); studioStatus(coverStudioStatus,"Своя обложка загружена."); }
+  catch(e){studioStatus(coverStudioStatus,e.message,true);}
+});
+coverDownloadJpg.addEventListener("click",()=>exportCover("jpg"));
+coverDownloadPng.addEventListener("click",()=>exportCover("png"));
+
+// Audio Studio: decoded PCM editing with trim, gain and fades.
+async function openAudioStudio() {
+  const song=studioSong(); if(!song){showToast("Сначала загрузите песню.","error");return;}
+  audioStudioSong=song; audioStudioBusy=true; audioStudioBuffer=null;
+  audioStudioSongTitle.textContent=song.title||"Без названия";
+  audioStudioSongArtist.textContent=song.artist||song.sharerDisplayName||"";
+  audioStudioCover.src=studioImageUrl(song)||"";
+  audioStudioSongDuration.textContent=formatDuration(song.duration);
+  audioWaveformLoading.classList.remove("hidden"); studioStatus(audioStudioStatus,"Декодируем аудио…");
+  showStudioModal(audioStudioModal);
+  try {
+    const a=song.assets?.[0]; const blob=a?.blob || await fetchBlobWithRetry(a.downloadUrl,{attempts:3,timeout:90000});
+    const Ctx=window.AudioContext||window.webkitAudioContext; const ctx=new Ctx();
+    audioStudioBuffer=await ctx.decodeAudioData(await blob.arrayBuffer()); await ctx.close();
+    trimStart.value=0; trimEnd.value=1000; audioFadeIn.value=0; audioFadeOut.value=0; audioGain.value=100;
+    audioGainLabel.textContent="100%"; updateAudioTrimLabels(); drawAudioWaveform();
+    studioStatus(audioStudioStatus,"Аудио готово к обработке.");
+  } catch(e){studioStatus(audioStudioStatus,`Не удалось открыть аудио: ${e.message}`,true);}
+  finally{audioStudioBusy=false;audioWaveformLoading.classList.add("hidden");}
+}
+function selectedAudioRange(){
+  if(!audioStudioBuffer)return [0,0];
+  const d=audioStudioBuffer.duration;
+  let start=d*Number(trimStart.value)/1000, end=d*Number(trimEnd.value)/1000;
+  if(end-start<.15){end=Math.min(d,start+.15);start=Math.max(0,end-.15);}
+  return [start,end];
+}
+function updateAudioTrimLabels(){
+  if(!audioStudioBuffer)return;
+  const [a,b]=selectedAudioRange(); trimStartLabel.textContent=formatDuration(a);trimEndLabel.textContent=formatDuration(b);
+}
+function drawAudioWaveform(){
+  const c=audioWaveform,ctx=c.getContext("2d");ctx.clearRect(0,0,c.width,c.height);
+  if(!audioStudioBuffer)return;
+  const data=audioStudioBuffer.getChannelData(0), step=Math.max(1,Math.floor(data.length/c.width));
+  ctx.strokeStyle="#ff7b72";ctx.lineWidth=1;ctx.beginPath();
+  for(let x=0;x<c.width;x++){let peak=0;for(let j=0;j<step;j++)peak=Math.max(peak,Math.abs(data[x*step+j]||0));const y=peak*(c.height*.43);ctx.moveTo(x,c.height/2-y);ctx.lineTo(x,c.height/2+y);}
+  ctx.stroke();
+}
+function renderProcessedAudio(){
+  const src=audioStudioBuffer;if(!src)throw new Error("Сначала загрузите аудио.");
+  const [start,end]=selectedAudioRange(),rate=src.sampleRate,from=Math.floor(start*rate),to=Math.floor(end*rate),length=Math.max(1,to-from);
+  const channels=Math.min(src.numberOfChannels,2), out=new AudioBuffer({length,numberOfChannels:channels,sampleRate:rate});
+  const fi=Math.max(0,Math.min(10,Number(audioFadeIn.value)||0)),fo=Math.max(0,Math.min(10,Number(audioFadeOut.value)||0)),gain=Number(audioGain.value)/100;
+  for(let ch=0;ch<channels;ch++){
+    const input=src.getChannelData(ch), output=out.getChannelData(ch);
+    for(let i=0;i<length;i++){
+      const t=i/rate;let fade=1;
+      if(fi>0&&t<fi)fade=Math.min(fade,t/fi);
+      const remain=(length-1-i)/rate;if(fo>0&&remain<fo)fade=Math.min(fade,remain/fo);
+      output[i]=Math.max(-1,Math.min(1,input[from+i]*gain*fade));
+    }
+  }
+  return out;
+}
+function audioBufferToWav(buffer){
+  const channels=buffer.numberOfChannels,frames=buffer.length,rate=buffer.sampleRate;
+  const dataSize=frames*channels*2,ab=new ArrayBuffer(44+dataSize),v=new DataView(ab);
+  const write=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+  write(0,"RIFF");v.setUint32(4,36+dataSize,true);write(8,"WAVE");write(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,channels,true);v.setUint32(24,rate,true);v.setUint32(28,rate*channels*2,true);v.setUint16(32,channels*2,true);v.setUint16(34,16,true);write(36,"data");v.setUint32(40,dataSize,true);
+  let offset=44;for(let i=0;i<frames;i++)for(let ch=0;ch<channels;ch++){const x=Math.max(-1,Math.min(1,buffer.getChannelData(ch)[i]));v.setInt16(offset,x<0?x*32768:x*32767,true);offset+=2;}
+  return new Blob([ab],{type:"audio/wav"});
+}
+async function exportAudioStudio(format){
+  if(audioStudioBusy||!audioStudioBuffer)return;
+  audioStudioBusy=true;
+  try{
+    studioStatus(audioStudioStatus,"Обрабатываем аудио…");
+    const b=renderProcessedAudio();let blob,ext;
+    if(format==="wav"){blob=audioBufferToWav(b);ext="wav";}
+    else{blob=await encodeMp3(b);ext="mp3";}
+    downloadBlob(blob,`${safeFilename(audioStudioSong?.title||"audio")}-edited.${ext}`);
+    studioStatus(audioStudioStatus,`Готово: ${humanSize(blob.size)}.`);
+  }catch(e){studioStatus(audioStudioStatus,e.message,true);}
+  finally{audioStudioBusy=false;}
+}
+[trimStart,trimEnd].forEach(el=>el.addEventListener("input",updateAudioTrimLabels));
+audioGain.addEventListener("input",()=>audioGainLabel.textContent=`${audioGain.value}%`);
+audioWavBtn.addEventListener("click",()=>exportAudioStudio("wav"));
+audioMp3Btn.addEventListener("click",()=>exportAudioStudio("mp3"));
+audioPreviewBtn.addEventListener("click",()=>{
+  try{const b=audioBufferToWav(renderProcessedAudio());const u=URL.createObjectURL(b);audioStudioPreview.src=u;audioStudioPreview.classList.remove("hidden");audioStudioPreview.play().catch(()=>{});}
+  catch(e){studioStatus(audioStudioStatus,e.message,true);}
+});
+
+// Music Video Studio: canvas animation + WebM recording using browser MediaRecorder.
+async function openVideoStudio(){
+  const song=studioSong();if(!song){showToast("Сначала загрузите песню.","error");return;}
+  videoStudioSong=song;videoTitleInput.value=song.title||"";videoArtistInput.value=song.artist||song.sharerDisplayName||"";
+  try{await loadSingleExtras(song);videoStudioImage=await loadImage(studioImageUrl(song));}catch(e){videoStudioImage=null;}
+  showStudioModal(videoStudioModal);drawMusicVideoFrame(0);
+}
+function drawMusicVideoFrame(seconds){
+  if(!videoCanvas)return;const c=videoCanvas,ctx=c.getContext("2d"),w=c.width,h=c.height;
+  const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,"#17132f");g.addColorStop(.55,"#31204d");g.addColorStop(1,"#070b18");ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  if(videoStudioImage){const s=Math.max(w/videoStudioImage.width,h/videoStudioImage.height);const sw=w/s,sh=h/s;ctx.globalAlpha=.38;ctx.drawImage(videoStudioImage,(videoStudioImage.width-sw)/2,(videoStudioImage.height-sh)/2,sw,sh,0,0,w,h);ctx.globalAlpha=1;}
+  ctx.fillStyle="rgba(0,0,0,.42)";ctx.fillRect(0,0,w,h);
+  const style=videoStyle.value;
+  if(style==="vinyl"){ctx.save();ctx.translate(w*.5,h*.43);ctx.rotate(seconds*.4);ctx.strokeStyle="rgba(255,255,255,.55)";for(let r=75;r<220;r+=18){ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.stroke();}ctx.fillStyle="#d8b8ff";ctx.beginPath();ctx.arc(0,0,40,0,Math.PI*2);ctx.fill();ctx.restore();}
+  else if(style==="waves"){ctx.strokeStyle="#ff8b76";ctx.lineWidth=5;for(let k=0;k<4;k++){ctx.beginPath();for(let x=0;x<=w;x+=8){const y=h*.43+Math.sin(x*.012+seconds*2+k)*25*(1+k*.35);if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();}}
+  else{for(let i=0;i<48;i++){const bh=35+Math.abs(Math.sin(seconds*2+i*.63))*170;ctx.fillStyle=`hsla(${(i*9+seconds*30)%360},85%,68%,.85)`;ctx.fillRect(w*.12+i*w*.76/48,h*.72-bh,w*.76/48-5,bh);}}
+  ctx.textAlign="center";ctx.fillStyle="#fff";ctx.shadowColor="#000";ctx.shadowBlur=14;ctx.font="bold 54px Arial";ctx.fillText(videoTitleInput.value||"YOUR SONG",w/2,h*.84,w*.82);
+  ctx.font="28px Arial";ctx.fillText(videoArtistInput.value||"",w/2,h*.91,w*.8);ctx.shadowBlur=0;
+}
+let videoPreviewRaf=0;
+function startVideoPreview(){
+  cancelAnimationFrame(videoPreviewRaf);const start=performance.now();
+  const tick=now=>{drawMusicVideoFrame((now-start)/1000);videoPreviewRaf=requestAnimationFrame(tick);};videoPreviewRaf=requestAnimationFrame(tick);
+}
+videoPreviewBtn.addEventListener("click",startVideoPreview);
+[videoTitleInput,videoArtistInput,videoStyle].forEach(el=>el.addEventListener("input",()=>drawMusicVideoFrame(0)));
+videoRenderBtn.addEventListener("click",async()=>{
+  if(!videoStudioSong||!window.MediaRecorder||!videoCanvas.captureStream)return studioStatus(videoStudioStatus,"Запись WebM не поддерживается этим браузером.",true);
+  videoRenderBtn.disabled=true;videoStopBtn.classList.remove("hidden");studioStatus(videoStudioStatus,"Создаём видео… не закрывайте окно.");
+  try{
+    const audioAsset=videoStudioSong.assets?.[0];const audioBlob=audioAsset?.blob||await fetchBlobWithRetry(audioAsset.downloadUrl,{attempts:3,timeout:90000});
+    const Ctx=window.AudioContext||window.webkitAudioContext;const ctx=new Ctx();const decoded=await ctx.decodeAudioData(await audioBlob.arrayBuffer());
+    const source=ctx.createBufferSource();source.buffer=decoded;const dest=ctx.createMediaStreamDestination();source.connect(dest);
+    const stream=videoCanvas.captureStream(30);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+    const mime=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"].find(t=>MediaRecorder.isTypeSupported(t))||"";
+    const recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined),chunks=[];
+    videoStudioRecorder=recorder;
+    recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+    const limit=videoDuration.value==="full"?decoded.duration:Math.min(decoded.duration,Number(videoDuration.value)||30);
+    let elapsed=0;const start=performance.now();
+    const draw=()=>{elapsed=(performance.now()-start)/1000;drawMusicVideoFrame(elapsed);if(elapsed<limit&&recorder.state==="recording")requestAnimationFrame(draw);};
+    recorder.onstop=async()=>{try{const blob=new Blob(chunks,{type:"video/webm"});downloadBlob(blob,`${safeFilename(videoStudioSong.title||"music-video")}.webm`);studioStatus(videoStudioStatus,`Видео готово: ${humanSize(blob.size)}.`);}finally{stream.getTracks().forEach(t=>t.stop());await ctx.close();videoRenderBtn.disabled=false;videoStopBtn.classList.add("hidden");videoStudioRecorder=null;}};
+    recorder.start(500);source.start();requestAnimationFrame(draw);setTimeout(()=>{if(recorder.state==="recording")recorder.stop();},limit*1000);
+  }catch(e){studioStatus(videoStudioStatus,e.message,true);videoRenderBtn.disabled=false;videoStopBtn.classList.add("hidden");}
+});
+videoStopBtn.addEventListener("click",()=>{videoStudioRecorder?.stop?.();});
+videoStudioClose.addEventListener("click",()=>{cancelAnimationFrame(videoPreviewRaf);if(videoStudioRecorder?.state==="recording")videoStudioRecorder.stop();hideStudioModal(videoStudioModal);});
+coverStudioClose.addEventListener("click",()=>hideStudioModal(coverStudioModal));
+audioStudioClose.addEventListener("click",()=>{audioStudioPreview.pause();hideStudioModal(audioStudioModal);});
+studioCards.forEach(card=>card.addEventListener("click",()=>{
+  const key=card.dataset.studio;
+  if(key==="cover")void openCoverStudio();
+  else if(key==="audio")void openAudioStudio();
+  else if(key==="video")void openVideoStudio();
+}));
+
+// ZIP PRO collects all available assets plus optional metadata and README.
+async function openZipPro(){
+  zipProSong=studioSong();if(!zipProSong){showToast("Сначала загрузите песню.","error");return;}
+  showStudioModal(zipProModal);studioStatus(zipProStatus,"Проверяем дополнительные файлы…");
+  await loadSingleExtras(zipProSong);updateZipProAvailability(zipProSong);
+  studioStatus(zipProStatus,"Выберите файлы и нажмите «Собрать ZIP PRO».");
+}
+function updateZipProAvailability(song){
+  const ex=song?.extras||{};
+  zipProCover.disabled=!ex.image;zipProLyricsCheck.disabled=!ex.lyrics;zipProVideo.disabled=!ex.video;
+  zipProCoverHint.textContent=ex.image?"Доступна":"Нет файла";
+  zipProLyricsHint.textContent=ex.lyrics?"Доступен":"Нет файла";
+  zipProVideoHint.textContent=ex.video?"Доступно":"Нет файла";
+}
+async function buildZipPro(){
+  const song=zipProSong;if(!song||zipProBusy)return;
+  zipProBusy=true;zipProBuildBtn.disabled=true;
+  try{
+    await loadSingleExtras(song);const base=safeFilename(song.title||"suno-song");const zip=new JSZip();
+    const folder=zipProFolder.checked?zip.folder(base):zip;
+    studioStatus(zipProStatus,"Подготавливаем аудио…");
+    const audio=await getAudioForFormat(song,zipProFormat.value);folder.file(`${base}.${audio.ext}`,audio.blob);
+    if(zipProCover.checked&&song.extras?.image){studioStatus(zipProStatus,"Добавляем обложку…");const ex=song.extras.image;folder.file(`${base}-cover.${ex.extension||"jpg"}`,await fetchAssetBlob(ex.downloadUrl));}
+    if(zipProLyricsCheck.checked&&song.extras?.lyrics){const l=buildLyricsFile(song,zipProLyrics.value);folder.file(`${base}-lyrics.${l.ext}`,l.blob);}
+    if(zipProVideo.checked&&song.extras?.video){studioStatus(zipProStatus,"Добавляем видео…");const ex=song.extras.video;folder.file(`${base}-video.${ex.extension||"mp4"}`,await fetchAssetBlob(ex.downloadUrl));}
+    if(zipProMetadata.checked)folder.file("metadata.json",JSON.stringify({title:song.title,artist:song.artist||song.sharerDisplayName||"",duration:song.duration,sourceUrl:song.sourceUrl,createdAt:new Date().toISOString()},null,2));
+    if(zipProReadme.checked)folder.file("README.txt",`Suno Downloader ZIP PRO\n\nНазвание: ${song.title||""}\nИсполнитель: ${song.artist||song.sharerDisplayName||""}\nФормат аудио: ${zipProFormat.value.toUpperCase()}\n\nФайлы включены по выбору пользователя. Таймкоды LRC/SRT могут быть приблизительными.\n`);
+    studioStatus(zipProStatus,"Упаковываем архив…");
+    const blob=await zip.generateAsync({type:"blob",compression:"DEFLATE",compressionOptions:{level:5}});
+    downloadBlob(blob,`${base}-PRO.zip`);studioStatus(zipProStatus,`ZIP PRO готов: ${humanSize(blob.size)}.`);
+  }catch(e){studioStatus(zipProStatus,e.message,true);}
+  finally{zipProBusy=false;zipProBuildBtn.disabled=false;}
+}
+zipProBuildBtn.addEventListener("click",buildZipPro);
+zipProClose.addEventListener("click",()=>hideStudioModal(zipProModal));
+zipProCancelBtn.addEventListener("click",()=>hideStudioModal(zipProModal));
+modalZipBtn.removeEventListener?.("click",downloadZip);
+modalZipBtn.addEventListener("click",()=>{closeDownloadModal();void openZipPro();});

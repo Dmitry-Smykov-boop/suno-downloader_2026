@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0a0b14">
   <meta name="description" content="Скачивайте музыку Suno по ссылке: MP3, WAV, оригинальное аудио, обложку, текст песни и видео.">
-  <title>Suno Downloader 2026 – MP3, обложка, текст и видео</title>
+  <title>Suno Downloader 2027 – MP3, обложка, текст и видео</title>
   <link rel="stylesheet" href="style.css">
   <!-- JSZip — ZIP-архивы при пакетной загрузке -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -113,6 +113,10 @@
             <a id="sunoSourceLink" href="#" target="_blank" rel="noopener" class="btn outline">
               <span data-i18n="result.openSuno">Открыть в Suno ↗</span>
             </a>
+            <button id="saveToLibraryBtn" type="button" class="btn outline btn-library" aria-pressed="false">
+              <span class="btn-icon" aria-hidden="true">☆</span>
+              <span id="saveToLibraryLabel" data-i18n="library.save">В библиотеку</span>
+            </button>
           </div>
 
           <!-- Обложка / текст / видео -->
@@ -223,12 +227,25 @@
               <button type="button" class="player-tab" data-ptab="history">
                 <span data-i18n="player.history">История</span>
               </button>
+              <button type="button" class="player-tab" data-ptab="library">
+                <span data-i18n="player.library">Библиотека</span>
+                <span class="player-count" id="libraryCount">0</span>
+              </button>
             </div>
             <button type="button" class="player-clear" id="clearPlaylistBtn" data-i18n="player.clear">Очистить</button>
           </div>
 
+          <div class="library-tools hidden" id="libraryTools">
+            <input type="search" id="librarySearch" class="library-search" placeholder="Поиск по библиотеке" data-i18n-placeholder="library.search" autocomplete="off">
+            <button type="button" class="library-fav" id="libraryFavBtn" aria-pressed="false">
+              <span aria-hidden="true">★</span>
+              <span data-i18n="library.favorites">Избранное</span>
+            </button>
+          </div>
+
           <ul class="player-list" id="playerQueue"></ul>
           <ul class="player-list hidden" id="playerHistory"></ul>
+          <ul class="player-list hidden" id="playerLibrary"></ul>
         </section>
       </section>
 
@@ -273,6 +290,48 @@
         </div>
 
         <ul id="bulkList" class="bulk-track-list"></ul>
+      </section>
+
+      <!-- Творческая мастерская -->
+      <section class="studios" aria-labelledby="studiosTitle">
+        <div class="steps-head">
+          <h2 id="studiosTitle" data-i18n="studios.title">Творческая мастерская</h2>
+          <p data-i18n="studios.subtitle">Обложка, обработка звука и клип — из загруженного трека</p>
+        </div>
+        <div class="studio-cards">
+          <button type="button" class="studio-card" data-studio="cover">
+            <span class="studio-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m3 16 5-4 4 3 3-2 6 4"/></svg>
+            </span>
+            <span class="studio-card-copy">
+              <strong data-i18n="studios.cover.title">Cover Studio</strong>
+              <small data-i18n="studios.cover.desc">Редактор обложек: текст, размер, JPG/PNG</small>
+            </span>
+            <span class="studio-card-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="studio-card" data-studio="audio">
+            <span class="studio-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18v-3M8 18v-6M12 18V8M16 18v-4M20 18V6"/><path d="M3 6h18" opacity=".45"/></svg>
+            </span>
+            <span class="studio-card-copy">
+              <strong data-i18n="studios.audio.title">Audio Studio</strong>
+              <small data-i18n="studios.audio.desc">Обрезка, фейды, громкость и экспорт</small>
+            </span>
+            <span class="studio-card-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="studio-card" data-studio="video">
+            <span class="studio-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>
+            </span>
+            <span class="studio-card-copy">
+              <strong data-i18n="studios.video.title">Music Video Studio</strong>
+              <small data-i18n="studios.video.desc">Клип из песни с обложкой и текстом</small>
+            </span>
+            <span class="studio-card-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
       </section>
 
       <!-- Как это работает -->
@@ -451,7 +510,7 @@
       </button>
 
       <span class="modal-eyebrow" data-i18n="about.eyebrow">О приложении</span>
-      <h2 class="about-title" id="aboutTitle">Suno Downloader 2026</h2>
+      <h2 class="about-title" id="aboutTitle">Suno Downloader 2027</h2>
       <p class="about-lead" data-i18n="about.lead">Скачивайте треки из Suno AI в удобном формате, слушайте их прямо на странице и забирайте обложку с текстом.</p>
 
       <div class="about-grid">
@@ -535,6 +594,279 @@
           <span data-i18n="about.more">Подробнее на downloadsuno.com</span>
         </a>
         <button type="button" class="btn outline" id="aboutOkBtn" data-i18n="about.ok">Понятно</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ZIP PRO
+       ============================================================ -->
+  <div id="zipProModal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal studio-modal zip-pro-modal" role="dialog" aria-modal="true" aria-labelledby="zipProTitle">
+      <button type="button" class="modal-close" id="zipProClose" aria-label="Закрыть" data-i18n-aria="modal.close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+
+      <span class="modal-eyebrow" data-i18n="zip.pro.eyebrow">ZIP PRO</span>
+      <h2 class="studio-title" id="zipProTitle" data-i18n="zip.pro.title">Полноценный архив</h2>
+      <p class="studio-lead" data-i18n="zip.pro.lead">Аудио, обложка, текст, видео и служебные файлы — в одной аккуратной папке.</p>
+
+      <div class="pro-grid">
+        <label class="studio-field">
+          <span data-i18n="zip.pro.audio">Формат аудио</span>
+          <select id="zipProFormat">
+            <option value="mp3">MP3</option>
+            <option value="wav">WAV</option>
+            <option value="original">M4A</option>
+          </select>
+        </label>
+        <label class="studio-field">
+          <span data-i18n="zip.pro.lyrics">Формат текста</span>
+          <select id="zipProLyrics">
+            <option value="txt">TXT</option>
+            <option value="lrc">LRC</option>
+            <option value="srt">SRT</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="pro-checks">
+        <label class="pro-check">
+          <input type="checkbox" id="zipProCover" checked>
+          <span><strong data-i18n="asset.cover">Обложка</strong><small id="zipProCoverHint">JPG</small></span>
+        </label>
+        <label class="pro-check">
+          <input type="checkbox" id="zipProLyricsCheck" checked>
+          <span><strong data-i18n="asset.lyrics">Текст песни</strong><small id="zipProLyricsHint">TXT</small></span>
+        </label>
+        <label class="pro-check">
+          <input type="checkbox" id="zipProVideo" checked>
+          <span><strong data-i18n="asset.video">Видео</strong><small id="zipProVideoHint">MP4</small></span>
+        </label>
+        <label class="pro-check">
+          <input type="checkbox" id="zipProMetadata" checked>
+          <span><strong>metadata.json</strong><small data-i18n="zip.pro.metadataHint">Название, автор, ссылка</small></span>
+        </label>
+        <label class="pro-check">
+          <input type="checkbox" id="zipProReadme" checked>
+          <span><strong>README.txt</strong><small data-i18n="zip.pro.readmeHint">Описание архива</small></span>
+        </label>
+        <label class="pro-check">
+          <input type="checkbox" id="zipProFolder" checked>
+          <span><strong data-i18n="zip.pro.folder">Папка с названием</strong><small data-i18n="zip.pro.folderHint">Всё внутри одной папки</small></span>
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="zipProBuildBtn" class="btn primary">
+          <span class="btn-icon" aria-hidden="true">⇩</span>
+          <span data-i18n="zip.pro.build">Собрать ZIP PRO</span>
+        </button>
+        <button type="button" id="zipProCancelBtn" class="btn outline" data-i18n="zip.pro.cancel">Отмена</button>
+      </div>
+      <div id="zipProStatus" class="modal-status" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       Cover Studio
+       ============================================================ -->
+  <div id="coverStudioModal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal studio-modal cover-studio-modal" role="dialog" aria-modal="true" aria-labelledby="coverStudioTitle">
+      <button type="button" class="modal-close" id="coverStudioClose" aria-label="Закрыть" data-i18n-aria="modal.close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+
+      <span class="modal-eyebrow" data-i18n="studios.cover.title">Cover Studio</span>
+      <h2 class="studio-title" id="coverStudioTitle" data-i18n="cover.studio.title">Редактор обложки</h2>
+      <p class="studio-lead" data-i18n="cover.studio.lead">Добавьте название и исполнителя, измените размер и сохраните готовую обложку.</p>
+
+      <div class="cover-layout">
+        <div class="cover-preview">
+          <canvas id="coverCanvas" width="640" height="640"></canvas>
+          <span class="cover-preview-badge" data-i18n="cover.preview">Предпросмотр</span>
+        </div>
+
+        <div class="studio-form">
+          <label class="studio-field">
+            <span data-i18n="cover.songTitle">Название песни</span>
+            <input type="text" id="coverTitleInput" maxlength="80" autocomplete="off">
+          </label>
+          <label class="studio-field">
+            <span data-i18n="cover.artist">Исполнитель</span>
+            <input type="text" id="coverArtistInput" maxlength="80" autocomplete="off">
+          </label>
+
+          <div class="studio-grid">
+            <label class="studio-field">
+              <span data-i18n="cover.size">Размер</span>
+              <select id="coverSize">
+                <option value="square3000" data-i18n="cover.size.square3000">1:1 · 3000×3000</option>
+                <option value="square1000" data-i18n="cover.size.square1000">1:1 · 1000×1000</option>
+                <option value="landscape" data-i18n="cover.size.landscape">16:9 · 1920×1080</option>
+                <option value="story" data-i18n="cover.size.story">9:16 · 1080×1920</option>
+              </select>
+            </label>
+            <label class="studio-field">
+              <span data-i18n="cover.position">Позиция текста</span>
+              <select id="coverPosition">
+                <option value="bottom" data-i18n="cover.position.bottom">Снизу</option>
+                <option value="center" data-i18n="cover.position.center">По центру</option>
+                <option value="top" data-i18n="cover.position.top">Сверху</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="studio-field">
+            <span data-i18n="cover.darken">Затемнение</span>
+            <input type="range" id="coverOverlay" min="0" max="85" value="45">
+          </label>
+
+          <label class="studio-upload">
+            <span class="studio-upload-icon" aria-hidden="true">＋</span>
+            <span>
+              <strong data-i18n="cover.upload">Своя обложка</strong>
+              <small data-i18n="cover.uploadHint">JPG или PNG</small>
+            </span>
+            <input type="file" id="coverUpload" accept="image/*">
+          </label>
+
+          <div class="studio-actions">
+            <button type="button" id="coverDownloadJpg" class="btn primary">JPG</button>
+            <button type="button" id="coverDownloadPng" class="btn outline">PNG</button>
+          </div>
+          <div id="coverStudioStatus" class="modal-status" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       Audio Studio
+       ============================================================ -->
+  <div id="audioStudioModal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal studio-modal audio-studio-modal" role="dialog" aria-modal="true" aria-labelledby="audioStudioTitle">
+      <button type="button" class="modal-close" id="audioStudioClose" aria-label="Закрыть" data-i18n-aria="modal.close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+
+      <span class="modal-eyebrow" data-i18n="studios.audio.title">Audio Studio</span>
+      <h2 class="studio-title" id="audioStudioTitle" data-i18n="audio.studio.title">Обработка аудио</h2>
+      <p class="studio-lead" data-i18n="audio.studio.lead">Обрежьте трек, добавьте плавные фейды и сохраните WAV или MP3.</p>
+
+      <div class="studio-track-line">
+        <img id="audioStudioCover" alt="" class="studio-track-cover">
+        <div class="studio-track-copy">
+          <strong id="audioStudioSongTitle">—</strong>
+          <span id="audioStudioSongArtist">—</span>
+        </div>
+        <span id="audioStudioSongDuration" class="studio-track-duration">0:00</span>
+      </div>
+
+      <div class="waveform-wrap">
+        <canvas id="audioWaveform" class="audio-waveform" width="900" height="150"></canvas>
+        <div id="audioWaveformLoading" class="waveform-loading hidden" data-i18n="audio.studio.loading">Загружаем аудио…</div>
+      </div>
+
+      <div class="studio-grid">
+        <label class="studio-field">
+          <span><span data-i18n="audio.studio.start">Начало</span> <b id="trimStartLabel">0:00</b></span>
+          <input type="range" id="trimStart" min="0" max="1000" value="0">
+        </label>
+        <label class="studio-field">
+          <span><span data-i18n="audio.studio.end">Конец</span> <b id="trimEndLabel">0:00</b></span>
+          <input type="range" id="trimEnd" min="0" max="1000" value="1000">
+        </label>
+      </div>
+
+      <div class="studio-grid studio-grid-3">
+        <label class="studio-field">
+          <span data-i18n="audio.studio.fadeIn">Фейд-ин, с</span>
+          <input type="number" id="audioFadeIn" min="0" max="10" step="0.1" value="0">
+        </label>
+        <label class="studio-field">
+          <span data-i18n="audio.studio.fadeOut">Фейд-аут, с</span>
+          <input type="number" id="audioFadeOut" min="0" max="10" step="0.1" value="0">
+        </label>
+        <label class="studio-field">
+          <span><span data-i18n="audio.studio.gain">Громкость</span> <b id="audioGainLabel">100%</b></span>
+          <input type="range" id="audioGain" min="50" max="150" value="100">
+        </label>
+      </div>
+
+      <div class="studio-actions">
+        <button type="button" id="audioPreviewBtn" class="btn outline">
+          <span data-i18n="audio.studio.preview">Прослушать</span>
+        </button>
+        <button type="button" id="audioWavBtn" class="btn primary">WAV</button>
+        <button type="button" id="audioMp3Btn" class="btn outline">MP3</button>
+      </div>
+      <div id="audioStudioStatus" class="modal-status" role="status" aria-live="polite"></div>
+      <audio id="audioStudioPreview" class="hidden"></audio>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       Music Video Studio
+       ============================================================ -->
+  <div id="videoStudioModal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal studio-modal video-studio-modal" role="dialog" aria-modal="true" aria-labelledby="videoStudioTitle">
+      <button type="button" class="modal-close" id="videoStudioClose" aria-label="Закрыть" data-i18n-aria="modal.close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+
+      <span class="modal-eyebrow" data-i18n="studios.video.title">Music Video Studio</span>
+      <h2 class="studio-title" id="videoStudioTitle" data-i18n="video.studio.title">Клип из песни</h2>
+      <p class="studio-lead" data-i18n="video.studio.lead">Обложка, название и живая анимация — готовый клип можно сохранить в WebM.</p>
+
+      <div class="video-layout">
+        <div class="video-preview">
+          <canvas id="videoCanvas" width="1280" height="720"></canvas>
+          <span class="video-preview-badge" data-i18n="cover.preview">Предпросмотр</span>
+        </div>
+
+        <div class="studio-form">
+          <label class="studio-field">
+            <span data-i18n="video.songTitle">Название</span>
+            <input type="text" id="videoTitleInput" maxlength="80" autocomplete="off">
+          </label>
+          <label class="studio-field">
+            <span data-i18n="video.artist">Исполнитель</span>
+            <input type="text" id="videoArtistInput" maxlength="80" autocomplete="off">
+          </label>
+          <div class="studio-grid">
+            <label class="studio-field">
+              <span data-i18n="video.style">Стиль</span>
+              <select id="videoStyle">
+                <option value="bars" data-i18n="video.style.bars">Эквалайзер</option>
+                <option value="vinyl" data-i18n="video.style.vinyl">Винил</option>
+                <option value="waves" data-i18n="video.style.waves">Волны</option>
+              </select>
+            </label>
+            <label class="studio-field">
+              <span data-i18n="video.duration">Длительность</span>
+              <select id="videoDuration">
+                <option value="full" data-i18n="video.duration.full">Полная</option>
+                <option value="30">30 сек</option>
+                <option value="15">15 сек</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="pro-check pro-check-inline">
+            <input type="checkbox" id="videoLyricsCheck" checked>
+            <span><strong data-i18n="video.lyrics">Показывать текст песни</strong></span>
+          </label>
+
+          <div class="studio-actions">
+            <button type="button" id="videoPreviewBtn" class="btn outline" data-i18n="video.preview">Предпросмотр</button>
+            <button type="button" id="videoRenderBtn" class="btn primary" data-i18n="video.render">Создать видео</button>
+          </div>
+          <button type="button" id="videoStopBtn" class="btn danger hidden" data-i18n="video.stop">Остановить</button>
+          <p class="studio-note" data-i18n="video.note">Экспорт идёт в WebM (видео + звук) и занимает время, равное длительности ролика.</p>
+          <div id="videoStudioStatus" class="modal-status" role="status" aria-live="polite"></div>
+          <audio id="videoStudioAudio" class="hidden" preload="auto"></audio>
+        </div>
       </div>
     </div>
   </div>
