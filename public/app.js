@@ -37,15 +37,17 @@ function base64UrlToBytes(b64url) {
   return Uint8Array.from(decoded, (c) => c.charCodeAt(0));
 }
 
-// --- Счётчик для AES-CTR (16 байт, big-endian) ---
-function counterToBytes(counter) {
-  let n = BigInt(counter);
-  const bytes = new Uint8Array(16);
+// --- Начальный счётчик AES-CTR: расшифрованный IV + смещение блока (16 байт, big-endian) ---
+function counterAt(iv, blockOffset) {
+  let n = 0n;
+  for (const byte of iv) n = (n << 8n) | BigInt(byte);
+  n = (n + blockOffset) & ((1n << 128n) - 1n);
+  const counter = new Uint8Array(16);
   for (let i = 15; i >= 0; i--) {
-    bytes[i] = Number(n & 0xffn);
+    counter[i] = Number(n & 0xffn);
     n >>= 8n;
   }
-  return bytes;
+  return counter;
 }
 
 // --- Расшифровка прав (AES-GCM) ---
@@ -105,7 +107,7 @@ async function decryptAudioStream(songId, rights, fetcher, onProgress, audioUrl)
       if (align > 0) {
         const block = merged.slice(0, align);
         const plain = await crypto.subtle.decrypt(
-          { name: "AES-CTR", counter: counterToBytes(counter), length: 128 },
+          { name: "AES-CTR", counter: counterAt(ivBytes, counter), length: 128 },
           ctrKey,
           block
         );
@@ -120,7 +122,7 @@ async function decryptAudioStream(songId, rights, fetcher, onProgress, audioUrl)
 
     if (leftover.length) {
       const plain = await crypto.subtle.decrypt(
-        { name: "AES-CTR", counter: counterToBytes(counter), length: 128 },
+        { name: "AES-CTR", counter: counterAt(ivBytes, counter), length: 128 },
         ctrKey,
         leftover
       );
@@ -132,16 +134,45 @@ async function decryptAudioStream(songId, rights, fetcher, onProgress, audioUrl)
 
   if (!chunks.length) throw new Error("Аудиофайл пуст.");
 
-  // Определяем тип по magic bytes
+  // Определяем реальный формат по magic bytes
   const first = chunks[0];
-  let mime = "audio/mpeg";
-  let ext = "mp3";
-  if (first.length >= 4 && first[0] === 26 && first[1] === 69 && first[2] === 223 && first[3] === 163) {
+  const startsWith = (sig, offset = 0) =>
+    first.length >= offset + sig.length &&
+    sig.every((byte, i) => first[offset + i] === byte);
+  const asciiAt = (offset, str) =>
+    first.length >= offset + str.length &&
+    [...str].every((ch, i) => first[offset + i] === ch.charCodeAt(0));
+
+  let mime = null;
+  let ext = null;
+  if (startsWith([0x1a, 0x45, 0xdf, 0xa3])) {
     mime = "audio/webm";
     ext = "webm";
-  } else if (first.length >= 8 && String.fromCharCode(...first.slice(4, 8)) === "ftyp") {
+  } else if (asciiAt(4, "ftyp")) {
     mime = "audio/mp4";
     ext = "m4a";
+  } else if (asciiAt(0, "OggS")) {
+    mime = "audio/ogg";
+    ext = "ogg";
+  } else if (asciiAt(0, "RIFF") && asciiAt(8, "WAVE")) {
+    mime = "audio/wav";
+    ext = "wav";
+  } else if (asciiAt(0, "fLaC")) {
+    mime = "audio/flac";
+    ext = "flac";
+  } else if (first[0] === 0xff && (first[1] === 0xf1 || first[1] === 0xf9)) {
+    mime = "audio/aac";
+    ext = "aac";
+  } else if (asciiAt(0, "ID3") || (first[0] === 0xff && (first[1] & 0xe0) === 0xe0)) {
+    mime = "audio/mpeg";
+    ext = "mp3";
+  }
+
+  if (!ext) {
+    console.warn("Неизвестные magic bytes аудио:", Array.from(first.slice(0, 16)));
+    throw new Error(
+      "Suno вернул данные в неизвестном формате. Возможно, API изменился или запрос заблокирован."
+    );
   }
 
   return { blob: new Blob(chunks, { type: mime }), extension: ext };
@@ -167,7 +198,7 @@ async function loadSong(url, onProgress) {
   const api = getApiOrigin();
   let songId;
   let rights;
-  let asset;
+  let serverAudio = false;
   let info = { title: "", image: null, duration: null, artist: "", sharerDisplayName: "" };
 
   const parsed = new URL(url.trim());
@@ -176,6 +207,7 @@ async function loadSong(url, onProgress) {
     // Hook: сначала audio-source
     const src = await apiFetch("/api/audio-source?url=" + encodeURIComponent(url));
     songId = src.contentId;
+    serverAudio = src.serverAudio === true;
     rights = await apiFetch("/api/rights", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -188,6 +220,7 @@ async function loadSong(url, onProgress) {
       body: JSON.stringify({ url }),
     });
     songId = data.contentId;
+    serverAudio = data.serverAudio === true;
     info = {
       title: data.title || "",
       image: data.image || null,
@@ -197,7 +230,7 @@ async function loadSong(url, onProgress) {
     };
     if (data.assets?.[0] && !data.assets[0].encrypted) {
       // Уже готовое аудио
-      return { ...info, sourceUrl: url, contentId: songId, assets: [data.assets[0]] };
+      return { ...info, sourceUrl: url, contentId: songId, serverAudio, assets: [data.assets[0]] };
     }
     rights = await apiFetch("/api/rights", {
       method: "POST",
@@ -226,6 +259,7 @@ async function loadSong(url, onProgress) {
     ...info,
     sourceUrl: url,
     contentId: songId,
+    serverAudio,
     assets: [
       {
         type: "audio",
@@ -238,20 +272,67 @@ async function loadSong(url, onProgress) {
   };
 }
 
-// --- Конвертация в MP3 / WAV через Web Audio API (базовая) ---
-async function convertAudio(blob, targetFormat) {
-  if (targetFormat === "original") return { blob, ext: blob.type.includes("mp4") ? "m4a" : "mp3" };
+// --- Определение расширения по MIME-типу blob ---
+function guessExtension(blob) {
+  const t = (blob.type || "").toLowerCase();
+  if (t.includes("webm")) return "webm";
+  if (t.includes("mp4") || t.includes("m4a")) return "m4a";
+  if (t.includes("aac")) return "aac";
+  if (t.includes("wav")) return "wav";
+  if (t.includes("ogg") || t.includes("opus")) return "ogg";
+  if (t.includes("flac")) return "flac";
+  if (t.includes("mpeg") || t.includes("mp3")) return "mp3";
+  return "bin";
+}
+
+// --- Конвертация в MP3/WAV ---
+// WAV делаем в браузере через Web Audio API (быстро). Настоящий MP3 браузер
+// закодировать не умеет, поэтому для MP3 используем серверную конвертацию.
+// Если браузер не может декодировать контейнер (например, WebM/Opus в Safari),
+// пробуем сервер, а в крайнем случае отдаём исходный файл без конвертации.
+async function convertAudio(blob, targetFormat, sourceExt, { contentId, serverAudio } = {}) {
+  const srcExt = sourceExt || guessExtension(blob);
+  if (targetFormat === "original") return { blob, ext: srcExt };
+
+  // Исходник уже MP3 — конвертировать нечего
+  if (targetFormat === "mp3" && srcExt === "mp3") return { blob, ext: "mp3" };
+
+  const fetchServerConverted = async (format) => {
+    if (!serverAudio || !contentId) return null;
+    try {
+      const resp = await fetch(
+        `/api/prepared-audio?id=${encodeURIComponent(contentId)}&format=${format}`
+      );
+      const type = resp.headers.get("content-type") || "";
+      if (!resp.ok) return null;
+      if (!type.startsWith("audio/") && !type.includes("octet-stream")) return null;
+      const serverBlob = await resp.blob();
+      return serverBlob.size > 0 ? serverBlob : null;
+    } catch (err) {
+      console.warn("convertAudio: серверная конвертация недоступна:", err);
+      return null;
+    }
+  };
+
+  // MP3 с сервера — настоящий MP3, а не WAV-заглушка
+  if (targetFormat === "mp3") {
+    const mp3Blob = await fetchServerConverted("mp3");
+    if (mp3Blob) return { blob: mp3Blob, ext: "mp3", server: true };
+  }
 
   const arrayBuffer = await blob.arrayBuffer();
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
   const ctx = new AudioCtx();
   try {
     const audioBuffer = await ctx.decodeAudioData(arrayBuffer);
-    if (targetFormat === "wav") {
-      return { blob: encodeWav(audioBuffer), ext: "wav" };
-    }
-    // MP3: используем онлайн-конвертер impossible here — возвращаем WAV как fallback
     return { blob: encodeWav(audioBuffer), ext: "wav" };
+  } catch (err) {
+    console.warn("convertAudio: не удалось декодировать аудио в браузере:", srcExt, err);
+    const serverBlob = await fetchServerConverted(targetFormat === "mp3" ? "mp3" : "wav");
+    if (serverBlob) {
+      return { blob: serverBlob, ext: targetFormat, server: true };
+    }
+    return { blob, ext: srcExt, fallback: true };
   } finally {
     await ctx.close();
   }
@@ -324,7 +405,6 @@ document.querySelectorAll(".tab-button").forEach((btn) => {
 // UI: Одиночная загрузка
 // ============================================================
 let currentSingleResult = null;
-let currentSingleFormat = "mp3";
 
 const singleStatus = document.getElementById("singleStatus");
 const singleResult = document.getElementById("singleResult");
@@ -350,7 +430,6 @@ singleForm.addEventListener("submit", async (e) => {
       if (total) singleStatus.textContent = `Расшифровка… ${Math.round((loaded / total) * 100)}%`;
     });
     currentSingleResult = song;
-    currentSingleFormat = document.getElementById("singleFormat").value;
 
     document.getElementById("songTitle").textContent = song.title || "Без названия";
     document.getElementById("songArtist").textContent = song.artist || song.sharerDisplayName || "Неизвестный автор";
@@ -374,14 +453,27 @@ document.getElementById("downloadSingleBtn").addEventListener("click", async () 
   if (!currentSingleResult) return;
   const btn = document.getElementById("downloadSingleBtn");
   btn.disabled = true;
-  singleStatus.textContent = "Подготовка файла…";
+  const format = document.getElementById("singleFormat").value;
+  singleStatus.className = "status-msg";
+  singleStatus.textContent =
+    format === "mp3" && currentSingleResult.serverAudio
+      ? "Готовим MP3 на сервере (первый раз может занять до минуты)…"
+      : "Подготовка файла…";
   try {
     const asset = currentSingleResult.assets[0];
-    const { blob, ext } = await convertAudio(asset.blob || await (await fetch(asset.downloadUrl)).blob(), currentSingleFormat);
+    const rawBlob = asset.blob || await (await fetch(asset.downloadUrl)).blob();
+    const { blob, ext, fallback } = await convertAudio(rawBlob, format, asset.extension, {
+      contentId: currentSingleResult.contentId,
+      serverAudio: currentSingleResult.serverAudio,
+    });
     const filename = `[downloadsuno]${safeFilename(currentSingleResult.title)}.${ext}`;
     downloadBlob(blob, filename);
     singleStatus.className = "status-msg success";
-    singleStatus.textContent = "Скачивание начато.";
+    singleStatus.textContent = fallback
+      ? `Конвертация недоступна в браузере — сохранён исходный файл (.${ext}).`
+      : format === "mp3" && ext === "wav"
+        ? "MP3 недоступен — сохранён WAV."
+        : `Скачивание начато (.${ext}).`;
   } catch (err) {
     singleStatus.className = "status-msg error";
     singleStatus.textContent = "Не удалось подготовить файл: " + err.message;
@@ -444,12 +536,16 @@ bulkForm.addEventListener("submit", async (e) => {
       const song = await loadSong(urls[i]);
       const asset = song.assets[0];
       const blob = asset.blob || await (await fetch(asset.downloadUrl)).blob();
-      const { blob: outBlob, ext } = await convertAudio(blob, format);
+      state.textContent = "Конвертация…";
+      const { blob: outBlob, ext, fallback } = await convertAudio(blob, format, asset.extension, {
+        contentId: song.contentId,
+        serverAudio: song.serverAudio,
+      });
       results.push({
         name: `${String(i + 1).padStart(2, "0")} - ${safeFilename(song.title || "suno-song")}.${ext}`,
         blob: outBlob,
       });
-      state.textContent = "Готово";
+      state.textContent = fallback ? `Готово (оригинал .${ext})` : "Готово";
       state.style.color = "#3fb950";
     } catch (err) {
       state.textContent = "Ошибка: " + err.message;
