@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suno Downloader 2026 – Скачать музыку Suno по ссылке</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Подключаем JSZip для создания архивов в браузере при пакетной загрузке -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-badge">S</span>
+        <h1>Suno Downloader <span>2026</span></h1>
+      </div>
+      <p class="subtitle">Скачивайте MP3, WAV или исходное аудио из Suno AI по ссылке</p>
+      
+      <!-- Переключатель режима: Прямой / Через сервер -->
+      <div class="mode-toggle">
+        <label>
+          <input type="checkbox" id="backendModeCheckbox" checked>
+          <span>Использовать бэкенд (обход CORS)</span>
+        </label>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Вкладки -->
+      <div class="tabs">
+        <button class="tab-button active" data-tab="single">Одиночная загрузка</button>
+        <button class="tab-button" data-tab="bulk">Пакетная загрузка (до 20)</button>
+      </div>
+
+      <!-- Вкладка: Одиночная загрузка -->
+      <section id="singleTab" class="tab-panel active">
+        <form id="singleForm" class="form">
+          <div class="input-group">
+            <textarea 
+              id="singleUrl" 
+              placeholder="Вставьте ссылку на песню Suno (https://suno.com/song/... или https://suno.com/s/...)" 
+              rows="2" 
+              required
+            ></textarea>
+          </div>
+          
+          <div class="form-controls">
+            <div class="format-select">
+              <label for="singleFormat">Формат аудио:</label>
+              <select id="singleFormat">
+                <option value="original">Оригинал (M4A/WebM)</option>
+                <option value="mp3" selected>MP3</option>
+                <option value="wav">WAV</option>
+              </select>
+            </div>
+            <button type="submit" id="singleSubmitBtn" class="btn primary">Получить песню</button>
+          </div>
+        </form>
+
+        <div id="singleStatus" class="status-msg"></div>
+
+        <!-- Результат одиночной загрузки -->
+        <div id="singleResult" class="result-card hidden">
+          <div class="song-info">
+            <img id="songImage" src="" alt="Обложка" class="song-cover">
+            <div class="song-details">
+              <h3 id="songTitle">Название песни</h3>
+              <p id="songArtist" class="meta">Автор</p>
+              <p id="songDuration" class="meta">Длительность: --:--</p>
+            </div>
+          </div>
+          <div class="download-actions">
+            <button id="downloadSingleBtn" class="btn success">Скачать файл</button>
+            <a id="sunoSourceLink" href="#" target="_blank" class="btn outline">Открыть в Suno ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Вкладка: Пакетная загрузка -->
+      <section id="bulkTab" class="tab-panel">
+        <form id="bulkForm" class="form">
+          <div class="input-group">
+            <textarea 
+              id="bulkUrls" 
+              placeholder="Вставьте до 20 ссылок Suno (каждая ссылка с новой строки)" 
+              rows="6" 
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-controls">
+            <div class="format-select">
+              <label for="bulkFormat">Формат аудио:</label>
+              <select id="bulkFormat">
+                <option value="original">Оригинал (M4A/WebM)</option>
+                <option value="mp3" selected>MP3</option>
+                <option value="wav">WAV</option>
+              </select>
+            </div>
+            <button type="submit" id="bulkSubmitBtn" class="btn primary">Обработать и скачать ZIP</button>
+          </div>
+        </form>
+
+        <div id="bulkStatus" class="status-msg"></div>
+
+        <!-- Прогресс пакетной загрузки -->
+        <div id="bulkProgressContainer" class="progress-container hidden">
+          <div class="progress-bar">
+            <div id="bulkProgressBar" class="progress-fill" style="width: 0%"></div>
+          </div>
+          <p id="bulkProgressText">0 / 0 готово</p>
+        </div>
+
+        <ul id="bulkList" class="bulk-track-list"></ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Работает на базе декодирования Suno. Развёрнуто на Render в 2026.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

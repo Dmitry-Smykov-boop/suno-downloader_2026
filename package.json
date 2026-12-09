@@ -1,0 +1,18 @@
+{
+  "name": "suno-downloader",
+  "version": "1.0.0",
+  "description": "Скачивание музыки из Suno по ссылке (парсинг страницы downloadsuno.com)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "axios": "^1.7.2",
+    "cors": "^2.8.5"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
